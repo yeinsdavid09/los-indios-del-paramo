@@ -36,9 +36,9 @@ const isFile = /\.\w{2,4}$/.test(ficha.dossier_url) && !ficha.dossier_url.starts
             <ul class="border-b border-border">
               {
                 ficha.formatos.map((formato) => (
-                  <li class="flex flex-wrap items-baseline justify-between gap-x-6 border-t border-border py-3">
+                  <li class="grid grid-cols-[1fr_auto] items-baseline gap-x-6 border-t border-border py-3">
                     <span>{formato.nombre}</span>
-                    <span class="font-heading font-semibold text-muted-foreground [font-variation-settings:'wdth'_90]">{formato.duracion}</span>
+                    <span class="font-heading font-semibold whitespace-nowrap text-muted-foreground [font-variation-settings:'wdth'_90]">{formato.duracion}</span>
                   </li>
                 ))
               }

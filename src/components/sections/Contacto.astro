@@ -8,6 +8,7 @@ import SocialIcon from '@/components/layout/SocialIcon.astro';
 import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/ui';
 import { formatPhone } from '@/lib/whatsapp';
+import { mapsLink } from '@/lib/maps';
 
 interface Props {
   locale: Locale;
@@ -60,10 +61,13 @@ const linkClass = 'inline-flex min-h-11 max-w-full items-center gap-3 [overflow-
           </li>
         ))
       }
-      <li class="flex min-h-11 items-center gap-3">
-        <MapPin aria-hidden="true" className="size-5" />
-        <span class="sr-only">{ui.city}:</span>
-        {contacto.ciudad}
+      <li>
+        <a href={mapsLink(contacto.ciudad)} target="_blank" rel="noopener noreferrer" class={linkClass}>
+          <MapPin aria-hidden="true" className="size-5" />
+          <span class="sr-only">{ui.city}:</span>
+          {contacto.ciudad}
+          <span class="sr-only">{ui.opensInNewTab}</span>
+        </a>
       </li>
     </ul>
   </div>

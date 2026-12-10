@@ -6,6 +6,7 @@ import SocialIcon from './SocialIcon.astro';
 import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/ui';
 import { formatPhone } from '@/lib/whatsapp';
+import { mapsLink } from '@/lib/maps';
 import { siteConfig } from '@/config/site';
 
 interface Props {
@@ -30,7 +31,7 @@ const networkNames: Record<string, string> = {
 ---
 
 <footer class="theme-cold border-t border-border">
-  <div class="mx-auto grid max-w-6xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4">
+  <div class="mx-auto grid max-w-6xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-[1fr_1.4fr_1fr_1fr]">
     <div>
       <p class="type-title">{settings.nombre}</p>
       <p class="mt-3 text-sm text-muted-foreground">{settings.descripcion}</p>
@@ -58,9 +59,12 @@ const networkNames: Record<string, string> = {
         }
         {
           settings.direccion && (
-            <li class="flex items-start gap-2 py-3">
-              <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-              <span>{settings.direccion}</span>
+            <li>
+              <a href={mapsLink(settings.direccion)} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 max-w-full items-center gap-2 hover:text-foreground">
+                <MapPin aria-hidden="true" className="size-4 shrink-0" />
+                {settings.direccion}
+                <span class="sr-only">{ui.opensInNewTab}</span>
+              </a>
             </li>
           )
         }
@@ -107,7 +111,7 @@ const networkNames: Record<string, string> = {
   </div>
 
   <div class="border-t border-border">
-    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 py-4 text-xs text-muted-foreground sm:flex-row">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 py-4 text-center text-xs text-muted-foreground sm:flex-row sm:text-left">
       <p>© {year} {settings.nombre}. {ui.rights}</p>
       {
         credit && (
