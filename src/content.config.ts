@@ -102,7 +102,7 @@ const pages = defineCollection({
           .array(
             z.strictObject({
               nombre: z.string().min(1).max(40),
-              descripcion: z.string().min(1).max(200),
+              descripcion: z.string().min(1).max(70),
             }),
           )
           .min(1),
@@ -132,8 +132,9 @@ const pages = defineCollection({
         hitos: z
           .array(
             z.strictObject({
-              fecha: z.string().min(1).max(30),
-              titulo: z.string().min(1).max(200),
+              // Month and year only (YYYY-MM); the site formats it per locale and sorts by it.
+              fecha: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
+              titulo: z.string().min(1).max(100),
               lugar: z.string().max(100).optional(),
               aliado: z.string().max(100).optional(),
               convocatoria: z.boolean().default(false),
@@ -151,6 +152,8 @@ const pages = defineCollection({
                 nombre: z.string().min(1).max(60),
                 logo: image().optional(),
                 logo_alt: z.string().max(160).optional(),
+                // Official website or social profile; the logo links there in a new tab.
+                url: z.string().url().regex(/^https?:\/\//).optional(),
               })
               .refine((partner) => !partner.logo || partner.logo_alt, {
                 message: 'Describe el logo (logo_alt).',

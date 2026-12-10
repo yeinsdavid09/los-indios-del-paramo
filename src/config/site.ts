@@ -7,4 +7,6 @@ export const siteConfig = {
   currency: 'COP',
   /** BCP 47 region used to format numbers and prices together with the page language. */
   region: 'CO',
+  /** Developer credit in the footer. Remove it to hide the credit. */
+  credit: { name: 'yeinsdavidllano', url: 'https://www.instagram.com/yeinsdavidllano/' },
 } as const;

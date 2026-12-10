@@ -1,15 +1,19 @@
 ---
 import Fondo from '@/components/figuras/Fondo.astro';
-// Partners as text wordmarks (no logo files exist yet). If a partner has a logo it is shown
-// in a single height and in monochrome; otherwise its name is typeset. No cards.
+// Partners: logos in their own colors at one shared height; a partner without a logo
+// gets its name typeset instead. With a url, the mark links to the partner's site. No cards.
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
 
 interface Props {
+  locale: Locale;
   aliados: CollectionEntry<'pages'>['data']['aliados'];
 }
 
-const { aliados } = Astro.props;
+const { locale, aliados } = Astro.props;
+const ui = useTranslations(locale);
 ---
 
 <section id="aliados" class="relative isolate overflow-hidden scroll-mt-24 px-6 pb-20 md:pb-32" aria-labelledby="aliados-title">
@@ -17,22 +21,31 @@ const { aliados } = Astro.props;
   <div class="mx-auto max-w-6xl">
     <h2 id="aliados-title" class="type-headline">{aliados.titulo}</h2>
     {aliados.texto && <p class="mt-5 max-w-[65ch] text-muted-foreground">{aliados.texto}</p>}
-    <ul class="mt-10 flex flex-wrap items-center gap-x-10 gap-y-6 border-t border-border pt-8">
+    <ul class="mt-10 flex flex-wrap items-center justify-center gap-x-12 gap-y-8 border-t border-border pt-8">
       {
-        aliados.lista.map((aliado) => (
-          <li class="flex min-h-10 items-center">
-            {aliado.logo ? (
-              <Image
-                src={aliado.logo}
-                alt={aliado.logo_alt ?? aliado.nombre}
-                height={80}
-                class="h-10 w-auto object-contain opacity-90 grayscale contrast-125"
-              />
-            ) : (
-              <span class="font-heading text-xl font-semibold [font-variation-settings:'wdth'_90]">{aliado.nombre}</span>
-            )}
-          </li>
-        ))
+        aliados.lista.map((aliado) => {
+          const Tag = aliado.url ? 'a' : 'span';
+          const link = aliado.url
+            ? { href: aliado.url, target: '_blank', rel: 'noopener noreferrer', class: 'flex rounded-[2px] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring' }
+            : { class: 'flex' };
+          return (
+            <li class="flex min-h-14 items-center md:min-h-20">
+              <Tag {...link}>
+                {aliado.logo ? (
+                  <Image
+                    src={aliado.logo}
+                    alt={aliado.logo_alt ?? aliado.nombre}
+                    height={160}
+                    class="h-14 w-auto max-w-52 object-contain md:h-20"
+                  />
+                ) : (
+                  <span class="font-heading text-xl font-semibold [font-variation-settings:'wdth'_90]">{aliado.nombre}</span>
+                )}
+                {aliado.url && <span class="sr-only">{ui.opensInNewTab}</span>}
+              </Tag>
+            </li>
+          );
+        })
       }
     </ul>
   </div>

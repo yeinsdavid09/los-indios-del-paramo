@@ -12,4 +12,7 @@ redes:
   - red: instagram
     url: https://www.instagram.com/maria.mandarine/
     etiqueta: "@maria.mandarine"
+  - red: youtube
+    url: https://www.youtube.com/@mariamandarine
+    etiqueta: "@mariamandarine"
 seo_imagen: ../../../assets/uploads/ficc-pila-del-mono-02.jpg

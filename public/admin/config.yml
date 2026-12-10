@@ -163,7 +163,7 @@ collections:
                 min: 1
                 fields:
                   - { name: nombre, label: Nombre, widget: string, i18n: true, maxlength: 40 }
-                  - { name: descripcion, label: Descripción, widget: text, i18n: true, maxlength: 200 }
+                  - { name: descripcion, label: Descripción, widget: string, i18n: true, maxlength: 70, hint: "Una sola línea, máximo 70 caracteres." }
           - name: integrantes
             label: Integrantes
             widget: object
@@ -189,16 +189,16 @@ collections:
               - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 70 }
               - { name: texto, label: Texto, widget: text, i18n: true, required: false, maxlength: 300 }
               - name: hitos
-                label: Hitos (del más reciente al más antiguo)
+                label: Hitos (el sitio los ordena por fecha)
                 widget: list
                 i18n: true
                 min: 1
                 fields:
-                  - { name: fecha, label: Fecha, widget: string, i18n: true, maxlength: 30, hint: "Se muestra tal cual. Ejemplo: 2 de octubre de 2026" }
-                  - { name: titulo, label: Qué pasó, widget: string, i18n: true, maxlength: 200 }
+                  - { name: fecha, label: Mes y año, widget: string, i18n: duplicate, pattern: ['^\d{4}-(0[1-9]|1[0-2])$', "Escribe año y mes así: 2026-10"], hint: "Año y mes, por ejemplo 2026-10. En el sitio se ve como «Octubre de 2026»." }
+                  - { name: titulo, label: Nombre del evento, widget: string, i18n: true, maxlength: 100, hint: "Solo el nombre, tal cual. Ejemplo: Festival Internacional de la Cultura (FICC)" }
                   - { name: lugar, label: Lugar, widget: string, i18n: true, required: false, maxlength: 100 }
                   - { name: aliado, label: Entidad o aliado, widget: string, i18n: true, required: false, maxlength: 100 }
-                  - { name: convocatoria, label: ¿Ganaron una convocatoria?, widget: boolean, i18n: duplicate, default: false, hint: "Marca el hito con el punto de color." }
+                  - { name: convocatoria, label: ¿Ganaron?, widget: boolean, i18n: duplicate, default: false, hint: "Muestra el trofeo de ganadores." }
           - name: aliados
             label: Aliados
             widget: object
@@ -215,6 +215,7 @@ collections:
                   - { name: nombre, label: Nombre, widget: string, i18n: duplicate, maxlength: 60 }
                   - { name: logo, label: Logo, widget: image, i18n: duplicate, required: false, hint: "PNG o SVG con fondo transparente. Si no hay logo, se muestra el nombre." }
                   - { name: logo_alt, label: Descripción del logo, widget: string, i18n: true, required: false, maxlength: 160, hint: "Obligatoria si subes logo." }
+                  - { name: url, label: Página web, widget: string, i18n: duplicate, required: false, pattern: ['^https?://', "Pega el enlace completo, empezando por https://"], hint: "Página oficial o red social. Al hacer clic en el logo se abre en otra pestaña." }
           - name: rueda
             label: La rueda
             widget: object

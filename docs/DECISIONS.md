@@ -124,3 +124,13 @@ Registro de decisiones técnicas. La más reciente va al final.
 - **Decisión:** la línea de tiempo usa únicamente lo registrado en PRODUCT.md. Donde no se conoce el día o el mes se muestra solo el año (las dos convocatorias ganadas, la invitación a Brasil). Los hitos de convocatoria ganada (FICC, Territorios Culturales, Somos Tunja) llevan el punto mandarina.
 - **No se incluyó:** el Ministerio de Cultura y los viajes al exterior (sin confirmar), ni la presentación inspirada en *Guardianas de la Cumbre* (sin fecha). El sencillo "Zinga" vive en Escúchanos.
 - **Pendiente:** confirmar con el grupo fechas, el evento de Brasil y qué convocatorias contar.
+
+## D-021: Timeline entries are month + year, event name only, trophy for wins
+- **Decision:** `trayectoria.hitos[].fecha` is `YYYY-MM` (validated in Zod and the CMS), rendered per locale as "Octubre de 2026" and sorted newest first by the site. `titulo` is the event's name as it is called (max 100); a win is shown with a mandarina trophy, not written into the title.
+- **Why:** the client found mixed date precision (day, month, year only) and titles mixing event and result hard to scan.
+- **Note:** months for entries that only had a year (Territorios Culturales, Somos Tunja, Brasil, Festival de la canción con mensaje) are provisional until the client confirms them.
+
+## D-022: Partner logos in original colors
+- **Decision:** partner logos render at one shared height (56px, 80px from md) in their own colors, not in monochrome. Logos live in `src/assets/uploads/logo-*.png` so the CMS media library sees them.
+- **Why:** in grayscale the yellow (Juventud Divergente) and pastel (Consejo Municipal de Juventud) logos lost almost all contrast on Niebla.
+- **Sources:** Alcaldía de Tunja, Gobernación de Boyacá and Juan de Castellanos come from their official websites; FIC, Consejo Municipal de Juventud, Plataforma Juvenil Tunja and Juventud Divergente were cropped from event flyers in `docs/referencias/` and are low resolution until the client gets the originals. Secretaría de la Mujer has no logo yet and shows its name.

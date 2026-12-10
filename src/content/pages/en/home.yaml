@@ -24,15 +24,15 @@ sonido:
   intro: Instruments of the Caribbean tradition, played by hand.
   instrumentos:
     - nombre: Tambor alegre
-      descripcion: The lead drum of bullerengue. It improvises over the rhythm and leads the rueda.
+      descripcion: "The lead drum: it improvises over the rhythm and leads the rueda."
     - nombre: Llamador
-      descripcion: A small drum that keeps the pulse. It is the heartbeat everything else moves on.
+      descripcion: A small drum that keeps the pulse for the whole group.
     - nombre: Gaitas, hembra and macho
-      descripcion: Cane flutes. The hembra carries the melody and the macho accompanies it with long notes.
+      descripcion: "Cane flutes: the hembra carries the melody, the macho accompanies."
     - nombre: Maracas
       descripcion: They shake the rhythm and add shine to every beat.
     - nombre: Voices and chorus
-      descripcion: Call and response singing. The chorus answers and the whole rueda sings.
+      descripcion: "Call and response singing: the whole rueda answers."
 integrantes:
   titulo: Members
   texto: María Mandarine leads the group. The other musicians will appear here.
@@ -53,46 +53,45 @@ integrantes:
       rol: To be confirmed
 trayectoria:
   titulo: Track record
-  texto: What we have done so far, newest first. The colored dot marks the public calls we won.
+  texto: What we have done so far, newest first. The trophy marks the public calls we won.
   hitos:
-    - fecha: December 11, 2026
-      titulo: El Remate de los Indios, an end-of-year concert with an open rueda
+    - fecha: "2026-12"
+      titulo: El Remate de los Indios
       lugar: La Pinacoteca, Tunja
       convocatoria: false
-    - fecha: November 2026
+    - fecha: "2026-11"
       titulo: Tunja Youth Week
       lugar: Universidad Juan de Castellanos and Plaza de Bolívar, Tunja
       convocatoria: false
-    - fecha: October 10, 2026
-      titulo: Concert for Mental Health Day
-      lugar: Hospital San Rafael plaza, Tunja
-      convocatoria: false
-    - fecha: October 2, 2026
-      titulo: Winners of the Festival Internacional de la Cultura (FICC). Concert at the Noche de Museos with a tribute to Totó la Momposina and a sold-out plaza
-      lugar: Pila del Mono, Tunja
-      aliado: Festival Internacional de la Cultura
-      convocatoria: true
-    - fecha: "2026"
-      titulo: "Winners of the Territorios Culturales line with the project Diálogo entre territorios: Músicas del Caribe en Boyacá"
-      aliado: Gobernación de Boyacá
-      convocatoria: true
-    - fecha: "2026"
-      titulo: "Winners of Somos Tunja, Somos Cultura with the project Jóvenes al Son del Caribe"
+    - fecha: "2026-11"
+      titulo: Somos Tunja, Somos Cultura 2026
       aliado: Alcaldía de Tunja
       convocatoria: true
-    - fecha: August 27, 2026
+    - fecha: "2026-10"
+      titulo: Mental Health Day
+      lugar: Hospital San Rafael plaza, Tunja
+      convocatoria: false
+    - fecha: "2026-10"
+      titulo: Festival Internacional de la Cultura (FICC)
+      lugar: Noche de Museos, Pila del Mono, Tunja
+      convocatoria: true
+    - fecha: "2026-10"
+      titulo: Territorios Culturales
+      aliado: Gobernación de Boyacá
+      convocatoria: true
+    - fecha: "2026-08"
       titulo: Concert at La Trova
       lugar: Tunja
       convocatoria: false
-    - fecha: "2026"
+    - fecha: "2026-08"
       titulo: Invitation to represent Colombia in Brazil
       convocatoria: false
-    - fecha: May 2026
-      titulo: Boyacá Despierta, television program
+    - fecha: "2026-05"
+      titulo: Boyacá Despierta
       lugar: TeleSantiago
       convocatoria: false
-    - fecha: "2024"
-      titulo: María Mandarine at the Festival de la canción con mensaje
+    - fecha: "2024-11"
+      titulo: Festival de la canción con mensaje
       lugar: Samacá, Boyacá
       convocatoria: false
 aliados:
@@ -100,13 +99,30 @@ aliados:
   texto: Institutions that have accompanied and supported us.
   lista:
     - nombre: Alcaldía Mayor de Tunja
+      logo: ../../../assets/uploads/logo-alcaldia-de-tunja.png
+      logo_alt: Alcaldía Mayor de Tunja
+      url: https://www.tunja-boyaca.gov.co/
     - nombre: Gobernación de Boyacá
+      logo: ../../../assets/uploads/logo-gobernacion-de-boyaca.png
+      logo_alt: Gobernación de Boyacá
+      url: https://www.boyaca.gov.co/
     - nombre: Festival Internacional de la Cultura
+      logo: ../../../assets/uploads/logo-festival-internacional-de-la-cultura.png
+      logo_alt: Festival Internacional de la Cultura
     - nombre: Secretaría de la Mujer
     - nombre: Consejo Municipal de Juventud
+      logo: ../../../assets/uploads/logo-consejo-municipal-de-juventud.png
+      logo_alt: Consejo Municipal de Juventud
     - nombre: Plataforma Juvenil Tunja
+      logo: ../../../assets/uploads/logo-plataforma-juvenil-tunja.png
+      logo_alt: Plataforma Juvenil Tunja
     - nombre: Juventud Divergente
+      logo: ../../../assets/uploads/logo-juventud-divergente.png
+      logo_alt: Juventud Divergente
     - nombre: Fundación Universitaria Juan de Castellanos
+      logo: ../../../assets/uploads/logo-fundacion-universitaria-juan-de-castellanos.png
+      logo_alt: Fundación Universitaria Juan de Castellanos
+      url: https://www.jdc.edu.co/
 rueda:
   titulo: La rueda
   texto: When the concert ends, the stage opens up. Bring an instrument, a voice or your wish to dance, and join in.
@@ -127,8 +143,8 @@ escuchanos:
   titulo: Listen to us
   texto: Our first single is out.
   cancion: Zinga
-  spotify_url: https://open.spotify.com/
-  youtube_url: https://www.youtube.com/
+  spotify_url: https://open.spotify.com/track/1KJ8zRKiGFJnhFbf0tv3wj
+  youtube_url: https://www.youtube.com/watch?v=2BGIu5TGglc
 ficha:
   titulo: Artist profile
   texto: What you need to know to book us.

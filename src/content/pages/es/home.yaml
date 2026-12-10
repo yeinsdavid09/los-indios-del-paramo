@@ -24,15 +24,15 @@ sonido:
   intro: Instrumentos de la tradición caribeña, tocados a mano.
   instrumentos:
     - nombre: Tambor alegre
-      descripcion: El tambor líder del bullerengue. Improvisa sobre el ritmo y marca la rueda.
+      descripcion: "El tambor líder: improvisa sobre el ritmo y marca la rueda."
     - nombre: Llamador
-      descripcion: Un tambor pequeño que sostiene el pulso. Es el latido sobre el que se mueve todo lo demás.
+      descripcion: Un tambor pequeño que sostiene el pulso de todo el grupo.
     - nombre: Gaitas, hembra y macho
-      descripcion: Flautas de caña. La hembra lleva la melodía y el macho la acompaña con notas largas.
+      descripcion: "Flautas de caña: la hembra lleva la melodía y el macho acompaña."
     - nombre: Maracas
       descripcion: Sacuden el ritmo y le dan brillo a cada compás.
     - nombre: Voces y coros
-      descripcion: Canto de pregunta y respuesta. El coro contesta y la rueda entera canta.
+      descripcion: "Canto de pregunta y respuesta: la rueda entera contesta."
 integrantes:
   titulo: Integrantes
   texto: María Mandarine lidera el grupo. Aquí irán los demás músicos.
@@ -53,46 +53,45 @@ integrantes:
       rol: Por confirmar
 trayectoria:
   titulo: Trayectoria
-  texto: Lo que hemos hecho hasta hoy, del más reciente al más antiguo. El punto de color marca las convocatorias que ganamos.
+  texto: Lo que hemos hecho hasta hoy, del más reciente al más antiguo. El trofeo marca las convocatorias que ganamos.
   hitos:
-    - fecha: 11 de diciembre de 2026
-      titulo: El Remate de los Indios, concierto de fin de año con rueda abierta
+    - fecha: "2026-12"
+      titulo: El Remate de los Indios
       lugar: La Pinacoteca, Tunja
       convocatoria: false
-    - fecha: Noviembre de 2026
+    - fecha: "2026-11"
       titulo: Semana de la Juventud de Tunja
       lugar: Universidad Juan de Castellanos y Plaza de Bolívar, Tunja
       convocatoria: false
-    - fecha: 10 de octubre de 2026
-      titulo: Concierto por el Día de la Salud Mental
-      lugar: Plaza del Hospital San Rafael, Tunja
-      convocatoria: false
-    - fecha: 2 de octubre de 2026
-      titulo: Ganadores del Festival Internacional de la Cultura (FICC). Concierto en la Noche de Museos con homenaje a Totó la Momposina y plaza llena
-      lugar: Pila del Mono, Tunja
-      aliado: Festival Internacional de la Cultura
-      convocatoria: true
-    - fecha: "2026"
-      titulo: "Ganadores de la línea Territorios Culturales con el proyecto Diálogo entre territorios: Músicas del Caribe en Boyacá"
-      aliado: Gobernación de Boyacá
-      convocatoria: true
-    - fecha: "2026"
-      titulo: "Ganadores de Somos Tunja, Somos Cultura con el proyecto Jóvenes al Son del Caribe"
+    - fecha: "2026-11"
+      titulo: Somos Tunja, Somos Cultura 2026
       aliado: Alcaldía de Tunja
       convocatoria: true
-    - fecha: 27 de agosto de 2026
+    - fecha: "2026-10"
+      titulo: Día de la Salud Mental
+      lugar: Plaza del Hospital San Rafael, Tunja
+      convocatoria: false
+    - fecha: "2026-10"
+      titulo: Festival Internacional de la Cultura (FICC)
+      lugar: Noche de Museos, Pila del Mono, Tunja
+      convocatoria: true
+    - fecha: "2026-10"
+      titulo: Territorios Culturales
+      aliado: Gobernación de Boyacá
+      convocatoria: true
+    - fecha: "2026-08"
       titulo: Concierto en La Trova
       lugar: Tunja
       convocatoria: false
-    - fecha: "2026"
-      titulo: Invitación a representar a Colombia en Brasil
+    - fecha: "2026-08"
+      titulo: Invitación para representar a Colombia en Brasil
       convocatoria: false
-    - fecha: Mayo de 2026
-      titulo: Boyacá Despierta, programa de televisión
+    - fecha: "2026-05"
+      titulo: Boyacá Despierta
       lugar: TeleSantiago
       convocatoria: false
-    - fecha: "2024"
-      titulo: María Mandarine en el Festival de la canción con mensaje
+    - fecha: "2024-11"
+      titulo: Festival de la canción con mensaje
       lugar: Samacá, Boyacá
       convocatoria: false
 aliados:
@@ -100,13 +99,30 @@ aliados:
   texto: Entidades que nos han acompañado y apoyado.
   lista:
     - nombre: Alcaldía Mayor de Tunja
+      logo: ../../../assets/uploads/logo-alcaldia-de-tunja.png
+      logo_alt: Alcaldía Mayor de Tunja
+      url: https://www.tunja-boyaca.gov.co/
     - nombre: Gobernación de Boyacá
+      logo: ../../../assets/uploads/logo-gobernacion-de-boyaca.png
+      logo_alt: Gobernación de Boyacá
+      url: https://www.boyaca.gov.co/
     - nombre: Festival Internacional de la Cultura
+      logo: ../../../assets/uploads/logo-festival-internacional-de-la-cultura.png
+      logo_alt: Festival Internacional de la Cultura
     - nombre: Secretaría de la Mujer
     - nombre: Consejo Municipal de Juventud
+      logo: ../../../assets/uploads/logo-consejo-municipal-de-juventud.png
+      logo_alt: Consejo Municipal de Juventud
     - nombre: Plataforma Juvenil Tunja
+      logo: ../../../assets/uploads/logo-plataforma-juvenil-tunja.png
+      logo_alt: Plataforma Juvenil Tunja
     - nombre: Juventud Divergente
+      logo: ../../../assets/uploads/logo-juventud-divergente.png
+      logo_alt: Juventud Divergente
     - nombre: Fundación Universitaria Juan de Castellanos
+      logo: ../../../assets/uploads/logo-fundacion-universitaria-juan-de-castellanos.png
+      logo_alt: Fundación Universitaria Juan de Castellanos
+      url: https://www.jdc.edu.co/
 rueda:
   titulo: La rueda
   texto: Cuando termina el concierto, la tarima se abre. Trae un instrumento, una voz o tus ganas de bailar, y súmate.
@@ -127,8 +143,8 @@ escuchanos:
   titulo: Escúchanos
   texto: Nuestro primer sencillo ya suena.
   cancion: Zinga
-  spotify_url: https://open.spotify.com/
-  youtube_url: https://www.youtube.com/
+  spotify_url: https://open.spotify.com/track/1KJ8zRKiGFJnhFbf0tv3wj
+  youtube_url: https://www.youtube.com/watch?v=2BGIu5TGglc
 ficha:
   titulo: Ficha artística
   texto: Lo que necesitas saber para programarnos.

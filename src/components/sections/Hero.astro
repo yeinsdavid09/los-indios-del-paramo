@@ -4,6 +4,7 @@
 // the name widening from wdth 50 to 62 like a drum being tensioned.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { FileText, Headphones } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
 import Fondo from '@/components/figuras/Fondo.astro';
 
@@ -51,7 +52,10 @@ const lines = rest.length > 0 ? [firstLine, rest.join(' ')] : [titulo];
     <p class="type-title mt-6 text-muted-foreground">{cartelera}</p>
     <p class="mt-4 max-w-xl text-xl italic text-foreground md:text-2xl">«{frase}»</p>
     <div class="mt-10 flex flex-wrap gap-3">
-      <a href="#escuchanos" class={buttonVariants({ size: 'lg', className: 'type-button h-12 px-6' })}>{ctaEscuchar}</a>
+      <a href="#escuchanos" class={buttonVariants({ size: 'lg', className: 'type-button h-12 px-6' })}>
+        <Headphones aria-hidden="true" />
+        {ctaEscuchar}
+      </a>
       <a
         href="#ficha"
         class={buttonVariants({
@@ -60,6 +64,7 @@ const lines = rest.length > 0 ? [firstLine, rest.join(' ')] : [titulo];
           className: 'type-button h-12 border-2 border-foreground! bg-transparent! px-6 hover:bg-foreground! hover:text-background!',
         })}
       >
+        <FileText aria-hidden="true" />
         {ctaFicha}
       </a>
     </div>

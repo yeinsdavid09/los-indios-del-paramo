@@ -42,7 +42,7 @@ This is the group's cover letter, not a sales funnel. The site states that the g
 - **Día de la Salud Mental:** concert at the Hospital San Rafael plaza, 10 Oct 2026.
 - **La Trova, Tunja:** concert on 27 Aug 2026.
 - **Television:** *Boyacá Despierta* on TeleSantiago, May 2026.
-- **First single:** "Zinga", on Spotify and YouTube. The links are still to be fetched.
+- **First single:** "Zinga" (2026), on [Spotify](https://open.spotify.com/track/1KJ8zRKiGFJnhFbf0tv3wj) and as a [lyric video on YouTube](https://www.youtube.com/watch?v=2BGIu5TGglc). The band shares the [@mariamandarine](https://www.youtube.com/@mariamandarine) YouTube channel.
 - **El Remate de los Indios:** an end-of-year concert with an open *rueda* at La Pinacoteca, 11 Dec 2026.
 - **Earlier by María:** the *Festival de la canción con mensaje* in Samacá (2024), and a performance inspired by *Guardianas de la Cumbre*.
 - **Partners and supporters on the flyers:** Alcaldía Mayor de Tunja, Secretaría de la Mujer, Consejo Municipal de Juventud, Plataforma Juvenil Tunja, Juventud Divergente, Gobernación de Boyacá, FICC, Fundación Universitaria Juan de Castellanos. The user also mentions the Ministry of Culture and trips abroad, which still need confirmation.
@@ -70,7 +70,7 @@ This is the group's cover letter, not a sales funnel. The site states that the g
 
 ## Absent (do not invent)
 
-Member names and roles, an official logo, partner logo files, the Brasil trip details, the Ministry of Culture link, links to "Zinga", a press kit or dossier, a technical rider, show formats and their duration, and press quotes. Use clearly marked placeholders until the client provides them.
+Member names and roles, an official logo, partner logo originals, the Brasil trip details, the Ministry of Culture link, a press kit or dossier, a technical rider, show formats and their duration, and press quotes. Use clearly marked placeholders until the client provides them.
 
 ## Product Principles
 
@@ -92,7 +92,6 @@ Everything below was invented or left as a placeholder so the page reads as fini
 - **Dossier:** the "Descargar dossier" button points to `#`. Put the PDF in `public/` and set `dossier_url` in the panel.
 - **Logo:** text wordmark with a frailejón, `src/assets/brand/logo.svg` and `public/favicon.svg` (D-018). The group has no logo.
 - **Email:** `contacto@losindiosdelparamo.com` (no real address is known).
-- **Music links:** "Zinga" points to `https://open.spotify.com/` and `https://www.youtube.com/` (the real links are unknown).
 
 **Placeholders and open points:**
 - **Integrantes:** "Integrante A" to "Integrante E", role "Por confirmar", no photo. The final number of musicians is unknown (the user guessed 5 or 6 in total), so the "6" in the ficha should match.

@@ -127,7 +127,7 @@ A horizontal zigzag drawn as SVG (`stroke`, 2px), the lacing of a *tambor alegre
 Dated rows in chronological order (a real sequence, so dates are allowed as markers). Each row holds the date, the event, the place and the partner. Calls won are marked with a small mandarina circle, the *parche* of the drum.
 
 ### Partner wall
-Partner logos in monochrome Páramo on Niebla, all the same height, with no cards.
+Partner logos in their original colors on Niebla, all the same height, with no cards. Monochrome was dropped: it erased the yellow and pastel logos (D-022).
 
 ### Dossier card
 The one paper object: Lana, a soft shadow and the basic facts (members, formats, duration, rider) with a download button. It appears once.
