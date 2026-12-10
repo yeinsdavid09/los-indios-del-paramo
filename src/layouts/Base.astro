@@ -100,7 +100,7 @@ const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
     </a>
     <Header
       locale={locale}
-      nombre={settings.nombre}
+      nombre={settings.nombre_corto ?? settings.nombre}
       logo={settings.logo}
       links={links}
       ctaText={navigation.boton}

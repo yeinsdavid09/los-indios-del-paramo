@@ -14,6 +14,8 @@ const settings = defineCollection({
   schema: ({ image }) =>
     z.strictObject({
       nombre: z.string().min(1),
+      // Shorter name for the header logo; everywhere else uses nombre.
+      nombre_corto: z.string().max(40).optional(),
       descripcion: z.string().min(1).max(160),
       logo: image().optional(),
       whatsapp: z.string().regex(/^\+\d{8,15}$/),
@@ -76,7 +78,6 @@ const pages = defineCollection({
         .optional(),
       hero: z.strictObject({
         titulo: z.string().max(60),
-        cartelera: z.string().min(1).max(70),
         frase: z.string().min(1).max(120),
         cta_escuchar: z.string().min(1).max(30),
         cta_ficha: z.string().min(1).max(30),

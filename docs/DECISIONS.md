@@ -134,3 +134,8 @@ Registro de decisiones técnicas. La más reciente va al final.
 - **Decision:** partner logos render at one shared height (56px, 80px from md) in their own colors, not in monochrome. Logos live in `src/assets/uploads/logo-*.png` so the CMS media library sees them.
 - **Why:** in grayscale the yellow (Juventud Divergente) and pastel (Consejo Municipal de Juventud) logos lost almost all contrast on Niebla.
 - **Sources:** Alcaldía de Tunja, Gobernación de Boyacá and Juan de Castellanos come from their official websites; FIC, Consejo Municipal de Juventud, Plataforma Juvenil Tunja and Juventud Divergente were cropped from event flyers in `docs/referencias/` and are low resolution until the client gets the originals. Secretaría de la Mujer has no logo yet and shows its name.
+
+## D-023: Hero shows the full billing name only
+- **Decision:** the hero title is "María Mandarine y Los Indios del Páramo" and the separate billing line (`hero.cartelera`) is removed from schema, CMS and component. The title is broken into fixed lines of up to 11 characters so the width animation never re-wraps it. Updates D-015: the full name is now `settings.nombre` (browser tab, footer, SEO); only the header logo uses the new optional `settings.nombre_corto`, "Los Indios del Páramo".
+- **Why:** the client asked for the full name; showing it twice in the hero was redundant.
+- **Also:** "Escúchanos" embeds Spotify's player for `spotify_url` (lazy-loaded iframe). Background autoplay was ruled out: browsers block audio with sound until the visitor interacts, and the audio file is not available outside the streaming platforms.

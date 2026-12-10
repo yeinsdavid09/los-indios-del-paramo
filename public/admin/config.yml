@@ -37,7 +37,8 @@ collections:
         file: src/content/settings/{{locale}}/general.yaml
         i18n: true
         fields:
-          - { name: nombre, label: Nombre del grupo, widget: string, i18n: duplicate }
+          - { name: nombre, label: Nombre del grupo, widget: string, i18n: duplicate, hint: "Nombre completo. Se usa en la pestaña del navegador, el pie de página y Google." }
+          - { name: nombre_corto, label: Nombre corto, widget: string, i18n: duplicate, required: false, maxlength: 40, hint: "Solo para el logo del menú. Si lo dejas vacío, se usa el nombre completo." }
           - name: descripcion
             label: Descripción corta
             widget: text
@@ -132,8 +133,7 @@ collections:
             widget: object
             i18n: true
             fields:
-              - { name: titulo, label: Nombre del grupo, widget: string, i18n: true, maxlength: 60, hint: "Máximo 60 caracteres" }
-              - { name: cartelera, label: Nombre en cartelera, widget: string, i18n: true, maxlength: 70, hint: "Cómo invitan al grupo los organizadores. Ejemplo: María Mandarine y Los Indios del Páramo" }
+              - { name: titulo, label: Nombre del grupo, widget: string, i18n: true, maxlength: 60, hint: "El nombre completo, como aparece en cartelera. Máximo 60 caracteres." }
               - { name: frase, label: Frase del grupo, widget: string, i18n: true, maxlength: 120 }
               - { name: cta_escuchar, label: Botón para escuchar, widget: string, i18n: true, maxlength: 30 }
               - { name: cta_ficha, label: Botón de la ficha artística, widget: string, i18n: true, maxlength: 30 }

@@ -1,7 +1,8 @@
 ---
 import Fondo from '@/components/figuras/Fondo.astro';
-// First single with links to the streaming platforms. Mandarina marks the actions here.
-import { ArrowUpRight } from 'lucide-react';
+// First single: Spotify's player, links to the streaming platforms and a floating play
+// button (above WhatsApp) that drives the same player from anywhere on the page.
+import { ArrowUpRight, Music, Pause } from 'lucide-react';
 import type { CollectionEntry } from 'astro:content';
 import { buttonVariants } from '@/components/ui/button';
 import SocialIcon from '@/components/layout/SocialIcon.astro';
@@ -15,6 +16,10 @@ interface Props {
 
 const { locale, escuchanos } = Astro.props;
 const ui = useTranslations(locale);
+
+// Spotify URI for the player, from an open.spotify.com/<type>/<id> link.
+const spotifyMatch = escuchanos.spotify_url.match(/open\.spotify\.com\/(track|album|artist|playlist)\/([A-Za-z0-9]+)/);
+const spotifyUri = spotifyMatch && `spotify:${spotifyMatch[1]}:${spotifyMatch[2]}`;
 ---
 
 <section id="escuchanos" class="relative isolate overflow-hidden scroll-mt-16 px-6 section-y" aria-labelledby="escuchanos-title">
@@ -23,6 +28,13 @@ const ui = useTranslations(locale);
     <h2 id="escuchanos-title" class="type-headline">{escuchanos.titulo}</h2>
     {escuchanos.texto && <p class="mt-5 max-w-[65ch] text-muted-foreground">{escuchanos.texto}</p>}
     <p class="type-display mt-10">{escuchanos.cancion}</p>
+    {
+      spotifyUri && (
+        <div class="mt-10 h-20 max-w-2xl overflow-hidden rounded-xl sm:h-[152px] [&_iframe]:block [&_iframe]:size-full">
+          <div data-spotify-embed data-uri={spotifyUri} />
+        </div>
+      )
+    }
     <div class="mt-10 flex flex-wrap gap-3">
       <a
         href={escuchanos.spotify_url}
@@ -57,4 +69,74 @@ const ui = useTranslations(locale);
       </a>
     </div>
   </div>
+  {
+    spotifyUri && (
+      <button
+        type="button"
+        data-music-toggle
+        data-playing="false"
+        aria-pressed="false"
+        aria-label={`${ui.playSong} «${escuchanos.cancion}»`}
+        class="group fixed right-4 bottom-22 z-30 inline-flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-105 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:scale-100"
+      >
+        <Music aria-hidden="true" className="size-6 group-data-[playing=true]:hidden" />
+        <Pause aria-hidden="true" className="hidden size-6 group-data-[playing=true]:block" />
+      </button>
+    )
+  }
 </section>
+
+<script>
+  // Spotify iFrame API: one player in the section, controlled by the floating button too.
+  // Its size comes from the wrapper: compact (80px) on phones, full (152px) from sm.
+  // The API script loads after the page so it never delays the first paint.
+  type Controller = {
+    togglePlay(): void;
+    addListener(event: string, callback: (event: { data: { isPaused: boolean } }) => void): void;
+  };
+  type IFrameAPI = {
+    createController(element: HTMLElement, options: object, callback: (controller: Controller) => void): void;
+  };
+
+  const host = document.querySelector<HTMLElement>('[data-spotify-embed]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-music-toggle]');
+
+  const wrapper = host?.parentElement;
+
+  if (host && wrapper && toggle) {
+    let controller: Controller | undefined;
+    let pendingPlay = false;
+
+    const setPlaying = (playing: boolean) => {
+      toggle.dataset.playing = String(playing);
+      toggle.setAttribute('aria-pressed', String(playing));
+    };
+
+    (window as unknown as { onSpotifyIframeApiReady: (api: IFrameAPI) => void }).onSpotifyIframeApiReady = (api) => {
+      api.createController(host, { uri: host.dataset.uri, width: '100%', height: 152 }, (created) => {
+        controller = created;
+        // Pin the player to its wrapper; Spotify otherwise sizes the frame on its own.
+        const frame = wrapper.querySelector('iframe');
+        if (frame) Object.assign(frame.style, { display: 'block', width: '100%', height: '100%', border: '0' });
+        created.addListener('playback_update', (event) => setPlaying(!event.data.isPaused));
+        created.addListener('ready', () => {
+          if (pendingPlay) created.togglePlay();
+        });
+      });
+    };
+
+    const loadApi = () => {
+      const script = document.createElement('script');
+      script.src = 'https://open.spotify.com/embed/iframe-api/v1';
+      script.async = true;
+      document.head.append(script);
+    };
+    if (document.readyState === 'complete') loadApi();
+    else window.addEventListener('load', loadApi, { once: true });
+
+    toggle.addEventListener('click', () => {
+      if (controller) controller.togglePlay();
+      else pendingPlay = true;
+    });
+  }
+</script>
