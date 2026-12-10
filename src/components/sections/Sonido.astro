@@ -1,0 +1,29 @@
+---
+import Fondo from '@/components/figuras/Fondo.astro';
+// "Lo que suena": ruled rows, one per instrument. No cards.
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  sonido: CollectionEntry<'pages'>['data']['sonido'];
+}
+
+const { sonido } = Astro.props;
+---
+
+<section id="sonido" class="relative isolate overflow-hidden scroll-mt-24 px-6 pb-20 md:pb-32" aria-labelledby="sonido-title">
+  <Fondo preset="sonido" />
+  <div class="mx-auto max-w-6xl">
+    <h2 id="sonido-title" class="type-headline">{sonido.titulo}</h2>
+    {sonido.intro && <p class="mt-5 max-w-[65ch] text-muted-foreground">{sonido.intro}</p>}
+    <dl class="mt-10 border-b border-border">
+      {
+        sonido.instrumentos.map((instrumento) => (
+          <div class="grid gap-1 border-t border-border py-5 md:grid-cols-[18rem_1fr] md:gap-8">
+            <dt class="type-title">{instrumento.nombre}</dt>
+            <dd class="max-w-[65ch]">{instrumento.descripcion}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

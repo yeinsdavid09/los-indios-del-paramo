@@ -1,28 +1,154 @@
+seo:
+  titulo: Bullerengue from the Boyacá highlands
+  descripcion: Young musicians from Tunja singing bullerengue and playing gaitas and drums from the Boyacá highlands. Track record, artist profile and contact.
 hero:
-  titulo: Ut enim ad minim veniam
-  subtitulo: Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-  cta: Ut enim ad minim
-  fondo: ../../../assets/uploads/hero-placeholder.png
-  fondo_alt: Placeholder image
-planes:
-  - nombre: Lorem
-    precio: 100000
-    destacado: false
-    beneficios:
-      - Ut enim ad minim veniam
-      - Quis nostrud exercitation
-  - nombre: Ipsum
-    precio: 250000
-    destacado: true
-    beneficios:
-      - Ut enim ad minim veniam
-      - Quis nostrud exercitation
-      - Ullamco laboris nisi
-  - nombre: Dolor
-    precio: 400000
-    destacado: false
-    beneficios:
-      - Ut enim ad minim veniam
-      - Quis nostrud exercitation
-      - Ullamco laboris nisi
-      - Aliquip ex ea commodo
+  titulo: Los Indios del Páramo
+  cartelera: María Mandarine y Los Indios del Páramo
+  frase: From the cold of the mountain, the warmth of our music is born
+  cta_escuchar: Listen to us
+  cta_ficha: See the artist profile
+  fondo: ../../../assets/uploads/ficc-pila-del-mono-02.jpg
+  fondo_alt: Night stage at the Pila del Mono in Tunja. Two singers, one in an orange dress and one in a white dress, sing in front of the audience under purple lights.
+quienes:
+  titulo: Who we are
+  bio: Singing bullerengue from the heart of the highlands
+  parrafos:
+    - We are young people from Tunja who play the music of the Colombian Caribbean. Bullerengue, gaitas and drums sound here, in the cold of the Boyacá highlands.
+    - Our concerts end in a rueda, an open circle. Anyone can join with an instrument, a voice or their energy, and the music is made by everyone.
+    - We carry the name "Indios" with pride. It is our identity as Indigenous people of Boyacá, and we look after it with dignity in our music and in our territory.
+    - Tradition has no age; it lives in those who dare to make it sound.
+  foto: ../../../assets/uploads/telesantiago-01.jpg
+  foto_alt: Five members of the group, almost all dressed in white, smile with drums, maracas and a concert flute in a television studio.
+sonido:
+  titulo: What you will hear
+  intro: Instruments of the Caribbean tradition, played by hand.
+  instrumentos:
+    - nombre: Tambor alegre
+      descripcion: The lead drum of bullerengue. It improvises over the rhythm and leads the rueda.
+    - nombre: Llamador
+      descripcion: A small drum that keeps the pulse. It is the heartbeat everything else moves on.
+    - nombre: Gaitas, hembra and macho
+      descripcion: Cane flutes. The hembra carries the melody and the macho accompanies it with long notes.
+    - nombre: Maracas
+      descripcion: They shake the rhythm and add shine to every beat.
+    - nombre: Voices and chorus
+      descripcion: Call and response singing. The chorus answers and the whole rueda sings.
+integrantes:
+  titulo: Members
+  texto: María Mandarine leads the group. The other musicians will appear here.
+  lista:
+    - nombre: María Mandarine
+      rol: Flute, voice and gaita
+      foto: ../../../assets/uploads/maria-guardianas-de-la-cumbre.jpg
+      foto_alt: María Mandarine plays a concert flute in front of a microphone, wearing a floral kimono and a shell necklace.
+    - nombre: Integrante A
+      rol: To be confirmed
+    - nombre: Integrante B
+      rol: To be confirmed
+    - nombre: Integrante C
+      rol: To be confirmed
+    - nombre: Integrante D
+      rol: To be confirmed
+    - nombre: Integrante E
+      rol: To be confirmed
+trayectoria:
+  titulo: Track record
+  texto: What we have done so far, newest first. The colored dot marks the public calls we won.
+  hitos:
+    - fecha: December 11, 2026
+      titulo: El Remate de los Indios, an end-of-year concert with an open rueda
+      lugar: La Pinacoteca, Tunja
+      convocatoria: false
+    - fecha: November 2026
+      titulo: Tunja Youth Week
+      lugar: Universidad Juan de Castellanos and Plaza de Bolívar, Tunja
+      convocatoria: false
+    - fecha: October 10, 2026
+      titulo: Concert for Mental Health Day
+      lugar: Hospital San Rafael plaza, Tunja
+      convocatoria: false
+    - fecha: October 2, 2026
+      titulo: Winners of the Festival Internacional de la Cultura (FICC). Concert at the Noche de Museos with a tribute to Totó la Momposina and a sold-out plaza
+      lugar: Pila del Mono, Tunja
+      aliado: Festival Internacional de la Cultura
+      convocatoria: true
+    - fecha: "2026"
+      titulo: "Winners of the Territorios Culturales line with the project Diálogo entre territorios: Músicas del Caribe en Boyacá"
+      aliado: Gobernación de Boyacá
+      convocatoria: true
+    - fecha: "2026"
+      titulo: "Winners of Somos Tunja, Somos Cultura with the project Jóvenes al Son del Caribe"
+      aliado: Alcaldía de Tunja
+      convocatoria: true
+    - fecha: August 27, 2026
+      titulo: Concert at La Trova
+      lugar: Tunja
+      convocatoria: false
+    - fecha: "2026"
+      titulo: Invitation to represent Colombia in Brazil
+      convocatoria: false
+    - fecha: May 2026
+      titulo: Boyacá Despierta, television program
+      lugar: TeleSantiago
+      convocatoria: false
+    - fecha: "2024"
+      titulo: María Mandarine at the Festival de la canción con mensaje
+      lugar: Samacá, Boyacá
+      convocatoria: false
+aliados:
+  titulo: Partners
+  texto: Institutions that have accompanied and supported us.
+  lista:
+    - nombre: Alcaldía Mayor de Tunja
+    - nombre: Gobernación de Boyacá
+    - nombre: Festival Internacional de la Cultura
+    - nombre: Secretaría de la Mujer
+    - nombre: Consejo Municipal de Juventud
+    - nombre: Plataforma Juvenil Tunja
+    - nombre: Juventud Divergente
+    - nombre: Fundación Universitaria Juan de Castellanos
+rueda:
+  titulo: La rueda
+  texto: When the concert ends, the stage opens up. Bring an instrument, a voice or your wish to dance, and join in.
+  fotos:
+    - foto: ../../../assets/uploads/ficc-pila-del-mono-13.jpg
+      foto_alt: The Noche de Museos audience claps and sings, with children in arms, while a singer in an orange dress dances with her back to the camera.
+    - foto: ../../../assets/uploads/hospital-san-rafael-01.jpg
+      foto_alt: By day, in front of a brick wall, a singer in an orange dress with a flower in her hair sings while other musicians play drums and gaitas.
+    - foto: ../../../assets/uploads/ficc-pila-del-mono-09.jpg
+      foto_alt: At night, musicians in straw hats and white shirts sing at microphones, and a woman with an orange flower plays a drum.
+    - foto: ../../../assets/uploads/hospital-san-rafael-05.jpg
+      foto_alt: A singer in a white blouse with an orange flower in her hair sings holding two maracas, next to a brick wall.
+    - foto: ../../../assets/uploads/ficc-pila-del-mono-05.jpg
+      foto_alt: A musician in a straw hat with white marks on his face plays a drum under blue and yellow lights.
+    - foto: ../../../assets/uploads/rueda-noche-de-museos.jpg
+      foto_alt: In a plaza at night, a young man with long hair plays a drum, seated in the rueda next to other people.
+escuchanos:
+  titulo: Listen to us
+  texto: Our first single is out.
+  cancion: Zinga
+  spotify_url: https://open.spotify.com/
+  youtube_url: https://www.youtube.com/
+ficha:
+  titulo: Artist profile
+  texto: What you need to know to book us.
+  musicos: "6"
+  formatos:
+    - nombre: Stage concert
+      duracion: 60 min
+    - nombre: Participatory bullerengue rueda
+      duracion: 45 min
+    - nombre: Acoustic format
+      duracion: 30 min
+  rider:
+    - 4 vocal microphones
+    - 2 microphones for gaitas
+    - 3 microphones for drums
+    - Stage monitors
+    - Stage of at least 4 × 3 meters
+  dossier_texto: Download dossier
+  dossier_url: "#"
+contacto:
+  titulo: Contact
+  texto: To book the group for festivals, public calls and institutional events, write or call us.
+  ciudad: Tunja, Boyacá

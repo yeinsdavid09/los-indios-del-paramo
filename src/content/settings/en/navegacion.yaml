@@ -1,8 +1,14 @@
 enlaces:
-  - texto: Home
-    destino: "#inicio"
-  - texto: Plans
-    destino: "#planes"
+  - texto: Who we are
+    destino: "#quienes"
+  - texto: Members
+    destino: "#integrantes"
+  - texto: Track record
+    destino: "#trayectoria"
+  - texto: Listen
+    destino: "#escuchanos"
+  - texto: Artist profile
+    destino: "#ficha"
   - texto: Contact
     destino: "#contacto"
 boton: Message us

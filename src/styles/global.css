@@ -1,13 +1,18 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: var(--font-sans);
-    --font-sans: 'Geist Variable', sans-serif;
+    --font-heading: var(--font-display);
+    --font-sans: var(--font-body);
+    --color-paramo: var(--paramo);
+    --color-musgo: var(--musgo);
+    --color-frailejon: var(--frailejon);
+    --color-niebla: var(--niebla);
+    --color-lana: var(--lana);
+    --color-mandarina: var(--mandarina);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -49,72 +54,115 @@
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
+    /* Palette from DESIGN.md (hex converted to oklch). */
+    --paramo: oklch(0.270 0.021 170.6);
+    --musgo: oklch(0.418 0.032 158.3);
+    --frailejon: oklch(0.758 0.032 131.6);
+    --niebla: oklch(0.929 0.009 145.5);
+    --lana: oklch(0.984 0.004 106.5);
+    --mandarina: oklch(0.700 0.171 52.3);
+
+    /* shadcn tokens: default ground is niebla, text is paramo, the action color is mandarina. */
+    --background: var(--niebla);
+    --foreground: var(--paramo);
+    --card: var(--lana);
+    --card-foreground: var(--paramo);
+    --popover: var(--lana);
+    --popover-foreground: var(--paramo);
+    --primary: var(--mandarina);
+    --primary-foreground: var(--paramo);
+    --secondary: var(--frailejon);
+    --secondary-foreground: var(--paramo);
+    --muted: oklch(0.881 0.012 145.5);
+    --muted-foreground: var(--musgo);
+    --accent: oklch(0.881 0.012 145.5);
+    --accent-foreground: var(--paramo);
     --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    --border: oklch(0.418 0.032 158.3 / 30%);
+    --input: oklch(0.418 0.032 158.3 / 30%);
+    --ring: var(--mandarina);
+    --chart-1: var(--mandarina);
+    --chart-2: var(--musgo);
+    --chart-3: var(--frailejon);
+    --chart-4: var(--paramo);
+    --chart-5: var(--niebla);
+    --radius: 0.25rem;
+    --sidebar: var(--lana);
+    --sidebar-foreground: var(--paramo);
+    --sidebar-primary: var(--mandarina);
+    --sidebar-primary-foreground: var(--paramo);
+    --sidebar-accent: var(--niebla);
+    --sidebar-accent-foreground: var(--paramo);
+    --sidebar-border: oklch(0.418 0.032 158.3 / 30%);
+    --sidebar-ring: var(--mandarina);
 }
 
-.dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+/* The page runs from cold to warm by re-scoping the same tokens (D-017). */
+.theme-cold {
+    --background: var(--paramo);
+    --foreground: var(--niebla);
+    --muted: var(--musgo);
+    --muted-foreground: var(--frailejon);
+    --accent: var(--musgo);
+    --accent-foreground: var(--niebla);
+    --border: oklch(0.758 0.032 131.6 / 35%);
+    --input: oklch(0.758 0.032 131.6 / 35%);
+    --card: var(--musgo);
+    --card-foreground: var(--niebla);
+    color: var(--foreground);
+    background-color: var(--background);
+}
+
+.theme-warm {
+    --background: var(--mandarina);
+    --foreground: var(--paramo);
+    --muted: oklch(0.65 0.171 52.3);
+    --muted-foreground: var(--paramo);
+    --primary: var(--paramo);
+    --primary-foreground: var(--lana);
+    --accent: oklch(0.65 0.171 52.3);
+    --accent-foreground: var(--paramo);
+    --border: oklch(0.270 0.021 170.6 / 40%);
+    --input: oklch(0.270 0.021 170.6 / 40%);
+    --ring: var(--paramo);
+    color: var(--foreground);
+    background-color: var(--background);
+}
+
+/* Type scale from DESIGN.md. Width comes from the variable wdth axis of Anybody. */
+.type-display {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-variation-settings: 'wdth' 62;
+    font-size: clamp(3rem, 10vw, 7rem);
+    line-height: 0.92;
+}
+.type-headline {
+    font-family: var(--font-heading);
+    font-weight: 750;
+    font-variation-settings: 'wdth' 75;
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    line-height: 1;
+}
+.type-title {
+    font-family: var(--font-heading);
+    font-weight: 650;
+    font-variation-settings: 'wdth' 90;
+    font-size: 1.5rem;
+    line-height: 1.15;
+}
+.type-small {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+}
+
+.section-y {
+    padding-block: 5rem;
+}
+@media (min-width: 48rem) {
+    .section-y {
+        padding-block: 8rem;
+    }
 }
 
 @layer base {
@@ -125,6 +173,33 @@
     @apply bg-background text-foreground;
     }
   html {
-    @apply font-sans;
+    @apply font-sans scroll-smooth;
+    font-size: 100%;
     }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    }
+  body {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    }
+}
+/* Button label: Anybody 650, as in DESIGN.md. */
+.type-button {
+    font-family: var(--font-heading);
+    font-weight: 650;
+    font-variation-settings: 'wdth' 90;
+    font-size: 1.0625rem;
+}
+
+/* Faint highland silhouettes behind sections (DESIGN.md, "Background figures"). */
+.figuras {
+    color: var(--foreground);
+    opacity: 0.07;
+}
+.theme-cold .figuras {
+    opacity: 0.08;
+}
+.theme-warm .figuras {
+    opacity: 0.11;
 }

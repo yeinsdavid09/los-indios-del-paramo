@@ -1,17 +1,15 @@
-nombre: Marca Ejemplo
-descripcion: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.
-whatsapp: "+573001234567"
-whatsapp_mensaje: Hola, quiero más información
-email: hola@ejemplo.com
-direccion: "Calle 00 # 00-00, Ciudad"
-horarios:
-  - dias: Lunes a viernes
-    horas: 8:00 a. m. – 6:00 p. m.
-  - dias: Sábados
-    horas: 9:00 a. m. – 1:00 p. m.
+nombre: Los Indios del Páramo
+descripcion: Jóvenes de Tunja que cantan bullerengue y tocan gaitas y tambores desde el altiplano boyacense.
+logo: ../../../assets/brand/logo.svg
+whatsapp: "+573163741060"
+whatsapp_mensaje: Hola, quiero información para programar a Los Indios del Páramo
+email: contacto@losindiosdelparamo.com
+direccion: Tunja, Boyacá
 redes:
   - red: instagram
-    url: https://instagram.com/
-  - red: facebook
-    url: https://facebook.com/
-seo_imagen: ../../../assets/uploads/hero-placeholder.png
+    url: https://www.instagram.com/losindiosdelparamo/
+    etiqueta: "@losindiosdelparamo"
+  - red: instagram
+    url: https://www.instagram.com/maria.mandarine/
+    etiqueta: "@maria.mandarine"
+seo_imagen: ../../../assets/uploads/ficc-pila-del-mono-02.jpg

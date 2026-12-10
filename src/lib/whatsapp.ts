@@ -5,3 +5,8 @@ export function whatsappLink(phone: string, message?: string): string {
   // which some WhatsApp clients show literally.
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
+
+/** Readable phone for display: "+57 316 374 1060" for Colombian mobiles, otherwise unchanged. */
+export function formatPhone(phone: string): string {
+  return phone.replace(/^(\+57)(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3 $4');
+}

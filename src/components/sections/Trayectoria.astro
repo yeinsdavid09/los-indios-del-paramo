@@ -1,0 +1,47 @@
+---
+import Fondo from '@/components/figuras/Fondo.astro';
+// Dated timeline in a real sequence (newest first). Calls won carry the mandarina
+// "parche" dot, the drumhead. Text alternative: the sr-only label next to the dot.
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+
+interface Props {
+  locale: Locale;
+  trayectoria: CollectionEntry<'pages'>['data']['trayectoria'];
+}
+
+const { locale, trayectoria } = Astro.props;
+const ui = useTranslations(locale);
+---
+
+<section id="trayectoria" class="relative isolate overflow-hidden scroll-mt-24 px-6 pb-20 md:pb-32" aria-labelledby="trayectoria-title">
+  <Fondo preset="trayectoria" />
+  <div class="mx-auto max-w-6xl">
+    <h2 id="trayectoria-title" class="type-headline">{trayectoria.titulo}</h2>
+    {trayectoria.texto && <p class="mt-5 max-w-[65ch] text-muted-foreground">{trayectoria.texto}</p>}
+    <ol class="mt-10 border-b border-border">
+      {
+        trayectoria.hitos.map((hito) => (
+          <li class="grid grid-cols-[1.25rem_1fr] gap-x-4 border-t border-border py-6 md:grid-cols-[11rem_1.25rem_1fr] md:gap-x-6">
+            <p class="type-small col-span-2 font-heading font-semibold text-muted-foreground md:col-span-1">{hito.fecha}</p>
+            <span class="mt-1.5 flex md:mt-1.5" aria-hidden={hito.convocatoria ? undefined : 'true'}>
+              {hito.convocatoria && (
+                <>
+                  <span class="size-3 rounded-full bg-primary" aria-hidden="true" />
+                  <span class="sr-only">{ui.callWon}</span>
+                </>
+              )}
+            </span>
+            <div>
+              <h3 class="font-heading text-xl font-semibold leading-snug [font-variation-settings:'wdth'_90]">{hito.titulo}</h3>
+              {(hito.lugar || hito.aliado) && (
+                <p class="type-small mt-1 text-muted-foreground">{[hito.lugar, hito.aliado].filter(Boolean).join(' · ')}</p>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,175 @@
+---
+// Flat single-color silhouettes of the Boyacá highlands: fauna, flora and instruments.
+// Decorative only (hidden from assistive technology); color comes from `currentColor`.
+export const figuras = [
+  'frailejon',
+  'oso',
+  'condor',
+  'colibri',
+  'cordillera',
+  'tiple',
+  'bandola',
+  'guacharaca',
+  'tambor',
+  'gaita',
+  'maraca',
+] as const;
+export type FiguraName = (typeof figuras)[number];
+
+interface Props {
+  name: FiguraName;
+  class?: string;
+  style?: string;
+}
+
+const { name, class: className, style } = Astro.props;
+
+// One frailejón leaf, rotated and scaled around the rosette center.
+const leaf = 'M0 0C7-10 7-30 0-46C-7-30-7-10 0 0Z';
+const rosette = [
+  [-80, 0.85], [-60, 1], [-40, 1.08], [-20, 1.12], [0, 1.15], [20, 1.12], [40, 1.08], [60, 1], [80, 0.85],
+  [-102, 0.6], [102, 0.6], [-118, 0.5], [118, 0.5],
+] as const;
+const skirt = [
+  [55, 100, -150, 0.5], [65, 100, 150, 0.5], [55, 125, -152, 0.45], [65, 125, 152, 0.45], [55, 150, -155, 0.4], [65, 150, 155, 0.4],
+] as const;
+
+const viewBoxes: Record<FiguraName, string> = {
+  frailejon: '0 0 120 190',
+  oso: '0 0 200 118',
+  condor: '0 0 240 104',
+  colibri: '0 0 120 90',
+  cordillera: '0 0 600 120',
+  tiple: '0 0 70 200',
+  bandola: '0 0 80 200',
+  guacharaca: '0 0 90 200',
+  tambor: '0 0 100 150',
+  gaita: '0 0 30 220',
+  maraca: '0 0 60 150',
+};
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={viewBoxes[name]}
+  fill="currentColor"
+  fill-rule="evenodd"
+  aria-hidden="true"
+  focusable="false"
+  class={className}
+  style={style}
+>
+  {
+    name === 'frailejon' && (
+      <>
+        <path d="M53 74L67 74L71 186L49 186Z" />
+        {rosette.map(([angle, scale]) => (
+          <path transform={`translate(60 72) rotate(${angle}) scale(${scale})`} d={leaf} />
+        ))}
+        {skirt.map(([x, y, angle, scale]) => (
+          <path transform={`translate(${x} ${y}) rotate(${angle}) scale(${scale})`} d={leaf} />
+        ))}
+      </>
+    )
+  }
+  {
+    name === 'oso' && (
+      <>
+        {/* Spectacled bear walking right: low hump, short snout, round ears. */}
+        <path d="M14 84C10 62 24 40 52 34C80 28 112 30 132 38C140 28 152 22 164 24C172 25 178 30 182 38C188 42 196 46 196 53C196 59 190 62 183 61C178 67 170 70 162 70C158 80 156 94 158 112L142 112C140 100 137 90 132 82C118 86 100 87 86 85C84 96 85 104 88 112L72 112C69 101 67 93 64 86C56 90 50 98 50 112L34 112C33 101 35 92 38 86C29 87 24 96 26 112L12 112C8 102 10 92 14 84Z" />
+        <circle cx="160" cy="24" r="7" />
+        <path d="M20 70C12 72 6 70 4 64C10 66 15 65 19 62Z" />
+      </>
+    )
+  }
+  {
+    name === 'condor' && (
+      <>
+        {/* Andean condor soaring: flat wings with fingered primaries, white-ruffed neck. */}
+        <path d="M120 30C104 26 80 22 52 26L36 22L40 30L22 26L30 36L12 34L22 44L4 46L22 54C50 62 86 64 108 62L112 80L104 98L120 93L136 98L128 80L132 62C154 64 190 62 218 54L236 46L218 44L228 34L210 36L218 26L200 30L204 22L188 26C160 22 136 26 120 30Z" />
+        <ellipse cx="120" cy="32" rx="13" ry="7" />
+        <circle cx="120" cy="21" r="7" />
+        <path d="M117 26L123 26L120 33Z" />
+      </>
+    )
+  }
+  {
+    name === 'colibri' && (
+      <>
+        {/* Hummingbird hovering: long bill to the left, raised wing, forked tail. */}
+        <path d="M30 38C36 30 48 28 58 32C72 36 84 46 92 58L116 78L110 82L88 70C76 72 62 70 52 64C42 58 36 52 34 46Z" />
+        <circle cx="32" cy="40" r="9" />
+        <path d="M25 37L0 33L25 43Z" />
+        <path d="M54 36C60 14 80 4 106 2C96 16 84 30 66 44Z" />
+      </>
+    )
+  }
+  {
+    name === 'cordillera' && (
+      <path d="M0 120L0 88L40 70L70 78L110 46L140 60L180 30L214 52L250 40L290 64L330 36L360 20L400 48L440 42L480 66L520 50L560 72L600 64L600 120Z" />
+    )
+  }
+  {
+    name === 'tiple' && (
+      <>
+        {/* Tiple: small figure-eight body, twelve-string neck and flat head. */}
+        <path d="M35 92C21 92 15 104 18 116C20 124 12 131 12 147C12 172 24 188 35 188C46 188 58 172 58 147C58 131 50 124 52 116C55 104 49 92 35 92ZM35 132A8 8 0 1 0 35.01 132Z" />
+        <rect x="31" y="22" width="8" height="74" rx="1" />
+        <rect x="27" y="4" width="16" height="22" rx="3" />
+        <rect x="27" y="170" width="16" height="4" />
+      </>
+    )
+  }
+  {
+    name === 'bandola' && (
+      <>
+        {/* Bandola andina: pear-shaped body with a long neck. */}
+        <path d="M40 80C20 90 10 120 12 150C14 178 28 192 40 192C52 192 66 178 68 150C70 120 60 90 40 80ZM40 124A8 8 0 1 0 40.01 124Z" />
+        <rect x="36" y="20" width="8" height="66" rx="1" />
+        <path d="M31 4L49 4L47 24L33 24Z" />
+      </>
+    )
+  }
+  {
+    name === 'guacharaca' && (
+      <>
+        {/* Guacharaca: ridged cane scraper with its wire fork (trinche). */}
+        <path d="M20 14C20 8 24 4 30 4C36 4 40 8 40 14L40 186C40 192 36 196 30 196C24 196 20 192 20 186Z" />
+        {[30, 46, 62, 78, 94, 110, 126, 142, 158].map((y) => (
+          <rect x="16" y={y} width="28" height="5" rx="2" />
+        ))}
+        <path d="M70 196L76 196L76 110L84 70L80 70L73 104L73 70L69 70L69 104L62 70L58 70L66 110L66 196Z" transform="translate(-2 0)" />
+      </>
+    )
+  }
+  {
+    name === 'tambor' && (
+      <>
+        {/* Tambor alegre: tapered body, laced head and wedges at the base. */}
+        <ellipse cx="50" cy="18" rx="44" ry="10" />
+        <path d="M8 22L92 22L80 138L20 138Z" />
+        {[24, 40, 56, 72].map((x) => (
+          <path d={`M${x} 138L${x + 4} 138L${x + 6} 148L${x - 2} 148Z`} />
+        ))}
+      </>
+    )
+  }
+  {
+    name === 'gaita' && (
+      <>
+        {/* Gaita: long cane flute with a wax head and a feather quill. */}
+        <rect x="10" y="38" width="10" height="180" rx="3" />
+        <ellipse cx="15" cy="34" rx="11" ry="8" />
+        <rect x="14" y="2" width="2" height="30" />
+      </>
+    )
+  }
+  {
+    name === 'maraca' && (
+      <>
+        <ellipse cx="30" cy="40" rx="27" ry="36" />
+        <path d="M25 72L35 72L34 148L26 148Z" />
+      </>
+    )
+  }
+</svg>

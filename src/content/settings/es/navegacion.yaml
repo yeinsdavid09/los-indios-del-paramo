@@ -1,8 +1,14 @@
 enlaces:
-  - texto: Inicio
-    destino: "#inicio"
-  - texto: Planes
-    destino: "#planes"
+  - texto: Quiénes somos
+    destino: "#quienes"
+  - texto: Integrantes
+    destino: "#integrantes"
+  - texto: Trayectoria
+    destino: "#trayectoria"
+  - texto: Escúchanos
+    destino: "#escuchanos"
+  - texto: Ficha artística
+    destino: "#ficha"
   - texto: Contacto
     destino: "#contacto"
 boton: Escríbenos

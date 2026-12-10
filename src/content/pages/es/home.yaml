@@ -1,28 +1,154 @@
+seo:
+  titulo: Bullerengue desde el altiplano boyacense
+  descripcion: Jóvenes de Tunja que cantan bullerengue y tocan gaitas y tambores desde el altiplano boyacense. Trayectoria, ficha artística y contacto.
 hero:
-  titulo: Lorem ipsum dolor sit amet CONSECTUR
-  subtitulo: Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-  cta: Lorem ipsum dolor
-  fondo: ../../../assets/uploads/hero-placeholder.png
-  fondo_alt: Imagen de ejemplo
-planes:
-  - nombre: Lorem
-    precio: 100000
-    destacado: false
-    beneficios:
-      - Lorem ipsum dolor sit amet
-      - Consectetur adipiscing elit
-  - nombre: Ipsum
-    precio: 250000
-    destacado: true
-    beneficios:
-      - Lorem ipsum dolor sit amet
-      - Consectetur adipiscing elit
-      - Sed do eiusmod tempor
-  - nombre: Dolor
-    precio: 400000
-    destacado: false
-    beneficios:
-      - Lorem ipsum dolor sit amet
-      - Consectetur adipiscing elit
-      - Sed do eiusmod tempor
-      - Incididunt ut labore
+  titulo: Los Indios del Páramo
+  cartelera: María Mandarine y Los Indios del Páramo
+  frase: Del frío de la montaña nace el calor de nuestra música
+  cta_escuchar: Escúchanos
+  cta_ficha: Ver ficha artística
+  fondo: ../../../assets/uploads/ficc-pila-del-mono-02.jpg
+  fondo_alt: Escenario nocturno en la Pila del Mono, en Tunja. Dos cantantes, una con vestido naranja y otra con vestido blanco, cantan frente al público bajo luces moradas.
+quienes:
+  titulo: Quiénes somos
+  bio: Cantando bullerengue desde el corazón del altiplano
+  parrafos:
+    - Somos jóvenes de Tunja que tocan las músicas del Caribe colombiano. El bullerengue, las gaitas y los tambores suenan aquí, entre el frío del altiplano boyacense.
+    - Nuestros conciertos terminan en rueda. Cualquiera puede entrar con un instrumento, una voz o su energía, y la música se hace entre todos.
+    - Llevamos el nombre «Indios» con orgullo. Es nuestra identidad como indígenas de Boyacá, y la cuidamos con dignidad en la música y en el territorio.
+    - La tradición no tiene edad; vive en quienes se atreven a hacerla sonar.
+  foto: ../../../assets/uploads/telesantiago-01.jpg
+  foto_alt: Cinco integrantes del grupo, casi todos vestidos de blanco, posan sonrientes con tambores, maracas y una flauta traversa en un set de televisión.
+sonido:
+  titulo: Lo que suena
+  intro: Instrumentos de la tradición caribeña, tocados a mano.
+  instrumentos:
+    - nombre: Tambor alegre
+      descripcion: El tambor líder del bullerengue. Improvisa sobre el ritmo y marca la rueda.
+    - nombre: Llamador
+      descripcion: Un tambor pequeño que sostiene el pulso. Es el latido sobre el que se mueve todo lo demás.
+    - nombre: Gaitas, hembra y macho
+      descripcion: Flautas de caña. La hembra lleva la melodía y el macho la acompaña con notas largas.
+    - nombre: Maracas
+      descripcion: Sacuden el ritmo y le dan brillo a cada compás.
+    - nombre: Voces y coros
+      descripcion: Canto de pregunta y respuesta. El coro contesta y la rueda entera canta.
+integrantes:
+  titulo: Integrantes
+  texto: María Mandarine lidera el grupo. Aquí irán los demás músicos.
+  lista:
+    - nombre: María Mandarine
+      rol: Flauta, voz y gaita
+      foto: ../../../assets/uploads/maria-guardianas-de-la-cumbre.jpg
+      foto_alt: María Mandarine toca la flauta traversa frente a un micrófono, con un kimono floreado y un collar de conchas.
+    - nombre: Integrante A
+      rol: Por confirmar
+    - nombre: Integrante B
+      rol: Por confirmar
+    - nombre: Integrante C
+      rol: Por confirmar
+    - nombre: Integrante D
+      rol: Por confirmar
+    - nombre: Integrante E
+      rol: Por confirmar
+trayectoria:
+  titulo: Trayectoria
+  texto: Lo que hemos hecho hasta hoy, del más reciente al más antiguo. El punto de color marca las convocatorias que ganamos.
+  hitos:
+    - fecha: 11 de diciembre de 2026
+      titulo: El Remate de los Indios, concierto de fin de año con rueda abierta
+      lugar: La Pinacoteca, Tunja
+      convocatoria: false
+    - fecha: Noviembre de 2026
+      titulo: Semana de la Juventud de Tunja
+      lugar: Universidad Juan de Castellanos y Plaza de Bolívar, Tunja
+      convocatoria: false
+    - fecha: 10 de octubre de 2026
+      titulo: Concierto por el Día de la Salud Mental
+      lugar: Plaza del Hospital San Rafael, Tunja
+      convocatoria: false
+    - fecha: 2 de octubre de 2026
+      titulo: Ganadores del Festival Internacional de la Cultura (FICC). Concierto en la Noche de Museos con homenaje a Totó la Momposina y plaza llena
+      lugar: Pila del Mono, Tunja
+      aliado: Festival Internacional de la Cultura
+      convocatoria: true
+    - fecha: "2026"
+      titulo: "Ganadores de la línea Territorios Culturales con el proyecto Diálogo entre territorios: Músicas del Caribe en Boyacá"
+      aliado: Gobernación de Boyacá
+      convocatoria: true
+    - fecha: "2026"
+      titulo: "Ganadores de Somos Tunja, Somos Cultura con el proyecto Jóvenes al Son del Caribe"
+      aliado: Alcaldía de Tunja
+      convocatoria: true
+    - fecha: 27 de agosto de 2026
+      titulo: Concierto en La Trova
+      lugar: Tunja
+      convocatoria: false
+    - fecha: "2026"
+      titulo: Invitación a representar a Colombia en Brasil
+      convocatoria: false
+    - fecha: Mayo de 2026
+      titulo: Boyacá Despierta, programa de televisión
+      lugar: TeleSantiago
+      convocatoria: false
+    - fecha: "2024"
+      titulo: María Mandarine en el Festival de la canción con mensaje
+      lugar: Samacá, Boyacá
+      convocatoria: false
+aliados:
+  titulo: Aliados
+  texto: Entidades que nos han acompañado y apoyado.
+  lista:
+    - nombre: Alcaldía Mayor de Tunja
+    - nombre: Gobernación de Boyacá
+    - nombre: Festival Internacional de la Cultura
+    - nombre: Secretaría de la Mujer
+    - nombre: Consejo Municipal de Juventud
+    - nombre: Plataforma Juvenil Tunja
+    - nombre: Juventud Divergente
+    - nombre: Fundación Universitaria Juan de Castellanos
+rueda:
+  titulo: La rueda
+  texto: Cuando termina el concierto, la tarima se abre. Trae un instrumento, una voz o tus ganas de bailar, y súmate.
+  fotos:
+    - foto: ../../../assets/uploads/ficc-pila-del-mono-13.jpg
+      foto_alt: El público de la Noche de Museos aplaude y canta, con niños en brazos, mientras una cantante con vestido naranja baila de espaldas.
+    - foto: ../../../assets/uploads/hospital-san-rafael-01.jpg
+      foto_alt: De día, frente a un muro de ladrillo, una cantante con vestido naranja y flor en el pelo canta mientras otros músicos tocan tambores y gaitas.
+    - foto: ../../../assets/uploads/ficc-pila-del-mono-09.jpg
+      foto_alt: De noche, músicos con sombreros de paja y camisas blancas cantan frente a micrófonos, y una mujer con flor naranja toca el tambor.
+    - foto: ../../../assets/uploads/hospital-san-rafael-05.jpg
+      foto_alt: Una cantante con blusa blanca y flor naranja en el pelo canta sosteniendo dos maracas, junto a un muro de ladrillo.
+    - foto: ../../../assets/uploads/ficc-pila-del-mono-05.jpg
+      foto_alt: Un músico con sombrero de paja y marcas blancas en la cara toca un tambor bajo luces azules y amarillas.
+    - foto: ../../../assets/uploads/rueda-noche-de-museos.jpg
+      foto_alt: En una plaza de noche, un joven de pelo largo toca un tambor sentado en la rueda, junto a otras personas.
+escuchanos:
+  titulo: Escúchanos
+  texto: Nuestro primer sencillo ya suena.
+  cancion: Zinga
+  spotify_url: https://open.spotify.com/
+  youtube_url: https://www.youtube.com/
+ficha:
+  titulo: Ficha artística
+  texto: Lo que necesitas saber para programarnos.
+  musicos: "6"
+  formatos:
+    - nombre: Concierto en tarima
+      duracion: 60 min
+    - nombre: Rueda de bullerengue participativa
+      duracion: 45 min
+    - nombre: Formato acústico
+      duracion: 30 min
+  rider:
+    - 4 micrófonos vocales
+    - 2 micrófonos para gaitas
+    - 3 micrófonos para tambores
+    - Monitores de escenario
+    - Tarima de 4 × 3 metros como mínimo
+  dossier_texto: Descargar dossier
+  dossier_url: "#"
+contacto:
+  titulo: Contacto
+  texto: Para programar al grupo en festivales, convocatorias y eventos institucionales, escríbenos o llámanos.
+  ciudad: Tunja, Boyacá

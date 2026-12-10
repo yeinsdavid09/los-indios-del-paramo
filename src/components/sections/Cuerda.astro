@@ -1,0 +1,60 @@
+---
+// "La cuerda": the zigzag lacing of the tambor alegre, the page's only ornament (DESIGN.md).
+// It divides large sections and draws itself once when it enters the viewport.
+// Pass ground and line colors as classes, e.g. class="bg-background text-musgo".
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+
+// Zigzag across a fixed-size box; the SVG stretches to the container width.
+const steps = 60;
+const stepWidth = 1200 / steps;
+const points = Array.from({ length: steps + 1 }, (_, i) => `${(i * stepWidth).toFixed(1)} ${i % 2 === 0 ? 4 : 20}`);
+const path = `M${points.join(' L')}`;
+---
+
+<div class:list={['cuerda block h-6 w-full overflow-hidden', className]} aria-hidden="true" data-cuerda>
+  <svg viewBox="0 0 1200 24" preserveAspectRatio="none" class="h-full w-full" fill="none">
+    <path
+      d={path}
+      pathLength="1"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linejoin="round"
+      vector-effect="non-scaling-stroke"
+      stroke-dasharray="1"
+      stroke-dashoffset="0"></path>
+  </svg>
+</div>
+
+<script>
+  import { animate } from 'motion/mini';
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ropes = document.querySelectorAll<HTMLElement>('[data-cuerda]');
+
+  // Reduced motion (or no IntersectionObserver): the zigzag simply stays drawn.
+  if (!reduceMotion && 'IntersectionObserver' in window && ropes.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          observer.unobserve(entry.target);
+          const path = entry.target.querySelector('path');
+          if (!path) continue;
+          animate(path, { strokeDashoffset: [1, 0] }, { duration: 1.2, ease: [0.16, 1, 0.3, 1] }).finished.then(() =>
+            path.setAttribute('stroke-dashoffset', '0'),
+          );
+        }
+      },
+      { threshold: 0.5 },
+    );
+    ropes.forEach((rope) => {
+      // Hidden until it is observed, then drawn once.
+      rope.querySelector('path')?.setAttribute('stroke-dashoffset', '1');
+      observer.observe(rope);
+    });
+  }
+</script>

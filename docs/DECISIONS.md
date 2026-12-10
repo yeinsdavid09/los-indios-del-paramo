@@ -87,3 +87,40 @@ Registro de decisiones técnicas. La más reciente va al final.
 ## D-014 · YAML: entrecomillar valores con ` #` (2026-12-09)
 - **Contexto:** en YAML, ` #` empieza un comentario. `direccion: Calle 10 # 20-30` se leía como "Calle 10".
 - **Decisión:** el contenido escrito a mano entrecomilla esos valores. Sveltia ya los entrecomilla al guardar desde el panel.
+
+## D-015 · Marca "Los Indios del Páramo", con la cartelera completa visible (2026-12-10)
+- **Contexto:** el Instagram del grupo se llama "Los Indios del Páramo", pero los organizadores lo invitan como "María Mandarine y Los Indios del Páramo".
+- **Decisión:** la marca (logo, título del sitio, dominio, SEO) es "Los Indios del Páramo", más corta y fácil de recordar. El nombre completo aparece en el hero, la historia y los créditos.
+- **Pendiente:** confirmarlo con el grupo.
+
+## D-016 · Anybody con eje de ancho (`wdth`) y Literata por la API de Fonts de Astro (2026-12-10)
+- **Contexto:** DESIGN.md pide un titular que se ensancha de `wdth` 50 a 62 al cargar. Con solo `weights: ['100 900']`, el proveedor de Google sirve únicamente el eje de peso (24 KB) y `wdth` no hace nada, aunque `font-stretch` esté declarado.
+- **Decisión:** en `astro.config.mjs`, la familia Anybody lleva `options: { experimental: { variableAxis: { wdth: [['50', '150']] } } }` y `stretch: '50% 150%'`. El archivo pasa a 57 KB y se aloja en el propio sitio.
+- **Verificado:** en el navegador, la misma línea mide 277 px a `wdth` 50, 349 px a 62 y 872 px a 150. No hizo falta un respaldo.
+- **Cuerpo:** Literata 400–700, normal y cursiva (la cursiva se usa en la frase del hero).
+- **Pendiente:** `@fontsource-variable/geist` sigue en `package.json` (ya no se importa). Quitarlo con `npm uninstall`.
+
+## D-017 · Del frío al calor con tokens re-escopados, no con colores fijos (2026-12-10)
+- **Decisión:** `:root` define la paleta de DESIGN.md en oklch y mapea los tokens de shadcn (fondo niebla, texto páramo, `primary` mandarina). Dos clases re-escopan los mismos tokens: `.theme-cold` (fondo páramo, texto niebla) para el hero, el header y el footer, y `.theme-warm` (fondo mandarina, texto páramo, `primary` páramo) para La rueda y Contacto. Así los componentes de shadcn siguen usando solo tokens (D-013).
+- **Orden de secciones:** el que pidió el cliente (hero, quiénes somos, lo que suena, integrantes, trayectoria, aliados, la rueda, escúchanos, ficha, contacto). El calor aparece dos veces: La rueda y el cierre en Contacto. Escúchanos y la ficha quedan en niebla entre ambas.
+- **Botón secundario:** el contorno de 2 px usa `!` (`border-foreground!`) porque `cn` no resuelve conflictos de clases de Tailwind y `outline` trae su propio borde.
+- **Menú:** con seis enlaces, la barra horizontal empieza en `xl` (1280 px) y por debajo se usa el menú lateral.
+- **Se quitó** el bloque `.dark`: el sitio es de un solo tema.
+
+## D-018 · Logo y favicon provisionales, dibujados en SVG (2026-12-10)
+- **Contexto:** el grupo no tiene logo (PRODUCT.md).
+- **Decisión:** `src/assets/brand/logo.svg` (frailejón + nombre) y `public/favicon.svg` (frailejón mandarina sobre páramo). El texto del logo es texto vivo con la pila `Anybody, Arial Narrow`; como se carga con `<img>`, no usa la fuente de la página y se verá con una condensada del sistema.
+- **Pendiente:** reemplazarlo por el logo que apruebe el grupo, o convertir el texto a trazos.
+
+## D-019 · Modelo de contenido de la portada y secciones fijas (2026-12-10)
+- **Decisión:** `pages/home` pasa a tener `hero`, `quienes`, `sonido`, `integrantes`, `trayectoria`, `aliados`, `rueda`, `escuchanos`, `ficha` y `contacto` (se eliminó `planes`). Son objetos fijos: el cliente edita contenido, no orden. Las listas (integrantes, hitos, aliados, instrumentos, fotos, formatos) se agregan y quitan desde el panel.
+- **Fotos opcionales:** integrantes y aliados aceptan foto o logo con su descripción obligatoria si existe (`refine`, igual que los coaches de The Warriors). Sin foto se muestra un monograma; sin logo, el nombre en texto.
+- **Redes:** `redes[].etiqueta` (opcional) permite mostrar `@usuario`, porque hay dos cuentas de Instagram. `horarios` queda vacío para un grupo musical.
+- **Teléfono y correo:** el teléfono de contratación es el mismo número de WhatsApp (+573163741060), así hay un solo dato que corregir.
+- **Pie de página:** perdió el `id="contacto"`, que ahora es la sección Contacto.
+- **Monograma de los marcadores:** "Integrante A" muestra la "A", no la inicial común "I".
+
+## D-020 · Trayectoria: solo hechos de PRODUCT.md, fechas inciertas como "2026" (2026-12-10)
+- **Decisión:** la línea de tiempo usa únicamente lo registrado en PRODUCT.md. Donde no se conoce el día o el mes se muestra solo el año (las dos convocatorias ganadas, la invitación a Brasil). Los hitos de convocatoria ganada (FICC, Territorios Culturales, Somos Tunja) llevan el punto mandarina.
+- **No se incluyó:** el Ministerio de Cultura y los viajes al exterior (sin confirmar), ni la presentación inspirada en *Guardianas de la Cumbre* (sin fecha). El sencillo "Zinga" vive en Escúchanos.
+- **Pendiente:** confirmar con el grupo fechas, el evento de Brasil y qué convocatorias contar.

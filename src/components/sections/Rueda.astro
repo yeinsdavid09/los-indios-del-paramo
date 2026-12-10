@@ -1,0 +1,36 @@
+---
+import Fondo from '@/components/figuras/Fondo.astro';
+// Warm section: the photo wall of real stages and people. A CSS-columns wall keeps each
+// photo at its own proportion (stage landscapes and phone portraits) without cropping faces.
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  rueda: CollectionEntry<'pages'>['data']['rueda'];
+}
+
+const { rueda } = Astro.props;
+---
+
+<section id="rueda" class="relative isolate overflow-hidden theme-warm scroll-mt-16 px-6 section-y" aria-labelledby="rueda-title">
+  <Fondo preset="rueda" />
+  <div class="mx-auto max-w-6xl">
+    <h2 id="rueda-title" class="type-headline">{rueda.titulo}</h2>
+    {rueda.texto && <p class="mt-5 max-w-[65ch] text-xl">{rueda.texto}</p>}
+    <ul class="mt-12 columns-2 gap-3 md:gap-4 lg:columns-3">
+      {
+        rueda.fotos.map((item) => (
+          <li class="mb-3 break-inside-avoid md:mb-4">
+            <Image
+              src={item.foto}
+              alt={item.foto_alt}
+              widths={[480, 800, 1100]}
+              sizes="(min-width: 1024px) 33vw, 50vw"
+              class="h-auto w-full rounded-[2px]"
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

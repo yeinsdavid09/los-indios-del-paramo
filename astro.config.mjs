@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
@@ -13,6 +13,31 @@ export default defineConfig({
   // Required for canonical URLs, hreflang links, og:image and the sitemap.
   // site: 'https://example.com',
   output: 'static',
+
+  // Self-hosted at build time (D-016). Display: Anybody with its width axis; body: Literata.
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: 'Anybody',
+      cssVariable: '--font-display',
+      weights: ['100 900'],
+      styles: ['normal'],
+      subsets: ['latin'],
+      stretch: '50% 150%',
+      // Without this the Google provider serves only the weight axis and wdth does nothing.
+      options: { experimental: { variableAxis: { wdth: [['50', '150']] } } },
+      fallbacks: ['Arial Narrow', 'sans-serif'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'Literata',
+      cssVariable: '--font-body',
+      weights: ['400 700'],
+      styles: ['normal', 'italic'],
+      subsets: ['latin'],
+      fallbacks: ['Georgia', 'serif'],
+    },
+  ],
   integrations: [
     react(),
     sitemap({

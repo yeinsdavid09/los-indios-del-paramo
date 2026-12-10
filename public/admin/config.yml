@@ -33,17 +33,17 @@ collections:
     media_folder: ../../../assets/uploads
     files:
       - name: general
-        label: Datos del negocio
+        label: Datos del grupo
         file: src/content/settings/{{locale}}/general.yaml
         i18n: true
         fields:
-          - { name: nombre, label: Nombre del negocio, widget: string, i18n: duplicate }
+          - { name: nombre, label: Nombre del grupo, widget: string, i18n: duplicate }
           - name: descripcion
             label: Descripción corta
             widget: text
             i18n: true
             maxlength: 160
-            hint: "Una o dos frases sobre el negocio. Aparece en el pie de página y en Google. Máximo 160 caracteres."
+            hint: "Una o dos frases sobre el grupo. Aparece en el pie de página y en Google. Máximo 160 caracteres."
           - { name: logo, label: Logo, widget: image, i18n: duplicate, required: false, hint: "PNG o SVG con fondo transparente. Si no subes uno, se muestra el nombre." }
           - name: whatsapp
             label: WhatsApp
@@ -85,6 +85,7 @@ collections:
                   - { label: X (Twitter), value: x }
                   - { label: LinkedIn, value: linkedin }
               - { name: url, label: Enlace, widget: string, i18n: duplicate, pattern: ['^https?://', "Pega el enlace completo, empezando por https://"] }
+              - { name: etiqueta, label: Texto del enlace, widget: string, i18n: duplicate, required: false, maxlength: 40, hint: "Opcional. Ejemplo: @losindiosdelparamo. Si lo dejas vacío, se muestra el nombre de la red." }
           - { name: seo_imagen, label: Imagen para compartir, widget: image, i18n: duplicate, required: false, hint: "Se ve cuando alguien comparte el sitio en WhatsApp o redes. Horizontal, 1200 × 630 px." }
 
       - name: navegacion
@@ -102,7 +103,7 @@ collections:
                 label: Destino
                 widget: string
                 i18n: duplicate
-                hint: "Una sección de la página (#planes) o un enlace completo (https://...)."
+                hint: "Una sección de la página (#contacto) o un enlace completo (https://...)."
                 pattern: ['^(#|/|https?://)', "Empieza con #, / o https://"]
           - { name: boton, label: Texto del botón de WhatsApp en el menú, widget: string, i18n: true, required: false, maxlength: 30, hint: "Déjalo vacío para no mostrar el botón." }
 
@@ -123,25 +124,147 @@ collections:
             required: false
             collapsed: true
             fields:
-              - { name: titulo, label: Título en Google, widget: string, i18n: true, required: false, maxlength: 60, hint: "Si lo dejas vacío, se usa el nombre del negocio." }
-              - { name: descripcion, label: Descripción en Google, widget: text, i18n: true, required: false, maxlength: 160, hint: "Si la dejas vacía, se usa la descripción corta del negocio." }
+              - { name: titulo, label: Título en Google, widget: string, i18n: true, required: false, maxlength: 60, hint: "Si lo dejas vacío, se usa el nombre del grupo." }
+              - { name: descripcion, label: Descripción en Google, widget: text, i18n: true, required: false, maxlength: 160, hint: "Si la dejas vacía, se usa la descripción corta del grupo." }
               - { name: imagen, label: Imagen para compartir, widget: image, i18n: duplicate, required: false, hint: "Si la dejas vacía, se usa la imagen de la información general." }
           - name: hero
             label: Portada
             widget: object
             i18n: true
             fields:
-              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 60, hint: "Máximo 60 caracteres" }
-              - { name: subtitulo, label: Subtítulo, widget: text, i18n: true, required: false }
-              - { name: cta, label: Texto del botón de WhatsApp, widget: string, i18n: true, maxlength: 30, hint: "Máximo 30 caracteres" }
-              - { name: fondo, label: Imagen de fondo, widget: image, i18n: duplicate, hint: "Horizontal, mínimo 1600 px de ancho y máximo 5 MB" }
-              - { name: fondo_alt, label: Descripción de la imagen, widget: string, i18n: true, hint: "Describe la foto para personas que no pueden verla." }
-          - name: planes
-            label: Planes
-            widget: list
+              - { name: titulo, label: Nombre del grupo, widget: string, i18n: true, maxlength: 60, hint: "Máximo 60 caracteres" }
+              - { name: cartelera, label: Nombre en cartelera, widget: string, i18n: true, maxlength: 70, hint: "Cómo invitan al grupo los organizadores. Ejemplo: María Mandarine y Los Indios del Páramo" }
+              - { name: frase, label: Frase del grupo, widget: string, i18n: true, maxlength: 120 }
+              - { name: cta_escuchar, label: Botón para escuchar, widget: string, i18n: true, maxlength: 30 }
+              - { name: cta_ficha, label: Botón de la ficha artística, widget: string, i18n: true, maxlength: 30 }
+              - { name: fondo, label: Foto de fondo, widget: image, i18n: duplicate, hint: "Foto de escenario, horizontal, mínimo 1600 px de ancho y máximo 5 MB" }
+              - { name: fondo_alt, label: Descripción de la foto, widget: string, i18n: true, hint: "Describe la foto para personas que no pueden verla." }
+          - name: quienes
+            label: Quiénes somos
+            widget: object
             i18n: true
             fields:
-              - { name: nombre, label: Nombre, widget: string, i18n: true }
-              - { name: precio, label: Precio, widget: number, i18n: duplicate, value_type: int, min: 0, hint: "Solo números, sin puntos ni signo $" }
-              - { name: destacado, label: ¿Destacado?, widget: boolean, i18n: duplicate, default: false }
-              - { name: beneficios, label: Beneficios, widget: list, i18n: true }
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 70 }
+              - { name: bio, label: Frase de presentación, widget: string, i18n: true, maxlength: 120 }
+              - { name: parrafos, label: Párrafos, widget: list, i18n: true, field: { name: parrafo, label: Párrafo, widget: text, i18n: true }, min: 1, max: 4 }
+              - { name: foto, label: Foto, widget: image, i18n: duplicate, required: false }
+              - { name: foto_alt, label: Descripción de la foto, widget: string, i18n: true, required: false, maxlength: 200, hint: "Obligatoria si subes foto." }
+          - name: sonido
+            label: Lo que suena
+            widget: object
+            i18n: true
+            fields:
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 70 }
+              - { name: intro, label: Introducción, widget: text, i18n: true, required: false, maxlength: 300 }
+              - name: instrumentos
+                label: Instrumentos
+                widget: list
+                i18n: true
+                min: 1
+                fields:
+                  - { name: nombre, label: Nombre, widget: string, i18n: true, maxlength: 40 }
+                  - { name: descripcion, label: Descripción, widget: text, i18n: true, maxlength: 200 }
+          - name: integrantes
+            label: Integrantes
+            widget: object
+            i18n: true
+            fields:
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 70 }
+              - { name: texto, label: Texto, widget: text, i18n: true, required: false, maxlength: 300 }
+              - name: lista
+                label: Músicos
+                widget: list
+                i18n: true
+                min: 1
+                fields:
+                  - { name: nombre, label: Nombre, widget: string, i18n: duplicate, maxlength: 40 }
+                  - { name: rol, label: Rol o instrumento, widget: string, i18n: true, maxlength: 60, hint: "Ejemplo: Tambor alegre y coros" }
+                  - { name: foto, label: Foto, widget: image, i18n: duplicate, required: false, hint: "Vertical. Si no hay foto, se muestra la inicial del nombre." }
+                  - { name: foto_alt, label: Descripción de la foto, widget: string, i18n: true, required: false, maxlength: 160, hint: "Obligatoria si subes foto." }
+          - name: trayectoria
+            label: Trayectoria
+            widget: object
+            i18n: true
+            fields:
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 70 }
+              - { name: texto, label: Texto, widget: text, i18n: true, required: false, maxlength: 300 }
+              - name: hitos
+                label: Hitos (del más reciente al más antiguo)
+                widget: list
+                i18n: true
+                min: 1
+                fields:
+                  - { name: fecha, label: Fecha, widget: string, i18n: true, maxlength: 30, hint: "Se muestra tal cual. Ejemplo: 2 de octubre de 2026" }
+                  - { name: titulo, label: Qué pasó, widget: string, i18n: true, maxlength: 200 }
+                  - { name: lugar, label: Lugar, widget: string, i18n: true, required: false, maxlength: 100 }
+                  - { name: aliado, label: Entidad o aliado, widget: string, i18n: true, required: false, maxlength: 100 }
+                  - { name: convocatoria, label: ¿Ganaron una convocatoria?, widget: boolean, i18n: duplicate, default: false, hint: "Marca el hito con el punto de color." }
+          - name: aliados
+            label: Aliados
+            widget: object
+            i18n: true
+            fields:
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 70 }
+              - { name: texto, label: Texto, widget: text, i18n: true, required: false, maxlength: 300 }
+              - name: lista
+                label: Entidades
+                widget: list
+                i18n: true
+                min: 1
+                fields:
+                  - { name: nombre, label: Nombre, widget: string, i18n: duplicate, maxlength: 60 }
+                  - { name: logo, label: Logo, widget: image, i18n: duplicate, required: false, hint: "PNG o SVG con fondo transparente. Si no hay logo, se muestra el nombre." }
+                  - { name: logo_alt, label: Descripción del logo, widget: string, i18n: true, required: false, maxlength: 160, hint: "Obligatoria si subes logo." }
+          - name: rueda
+            label: La rueda
+            widget: object
+            i18n: true
+            fields:
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 70 }
+              - { name: texto, label: Texto, widget: text, i18n: true, required: false, maxlength: 400 }
+              - name: fotos
+                label: Fotos
+                widget: list
+                i18n: true
+                min: 3
+                max: 8
+                fields:
+                  - { name: foto, label: Foto, widget: image, i18n: duplicate }
+                  - { name: foto_alt, label: Descripción de la foto, widget: string, i18n: true, hint: "Describe la foto para personas que no pueden verla." }
+          - name: escuchanos
+            label: Escúchanos
+            widget: object
+            i18n: true
+            fields:
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 70 }
+              - { name: texto, label: Texto, widget: text, i18n: true, required: false, maxlength: 300 }
+              - { name: cancion, label: Canción, widget: string, i18n: duplicate, maxlength: 60 }
+              - { name: spotify_url, label: Enlace de Spotify, widget: string, i18n: duplicate, pattern: ['^https?://', "Pega el enlace completo, empezando por https://"] }
+              - { name: youtube_url, label: Enlace de YouTube, widget: string, i18n: duplicate, pattern: ['^https?://', "Pega el enlace completo, empezando por https://"] }
+          - name: ficha
+            label: Ficha artística
+            widget: object
+            i18n: true
+            fields:
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 70 }
+              - { name: texto, label: Texto, widget: text, i18n: true, required: false, maxlength: 300 }
+              - { name: musicos, label: Número de músicos en escena, widget: string, i18n: duplicate, maxlength: 10 }
+              - name: formatos
+                label: Formatos de presentación
+                widget: list
+                i18n: true
+                min: 1
+                fields:
+                  - { name: nombre, label: Formato, widget: string, i18n: true, maxlength: 80, hint: "Ejemplo: Concierto en tarima" }
+                  - { name: duracion, label: Duración, widget: string, i18n: true, maxlength: 30, hint: "Ejemplo: 60 min" }
+              - { name: rider, label: Rider técnico, widget: list, i18n: true, min: 1, field: { name: requisito, label: Requisito, widget: string, i18n: true, maxlength: 120 }, hint: "Un requisito por línea. Ejemplo: 4 micrófonos vocales" }
+              - { name: dossier_texto, label: Texto del botón del dossier, widget: string, i18n: true, maxlength: 30 }
+              - { name: dossier_url, label: Enlace del dossier, widget: string, i18n: duplicate, hint: "Enlace al PDF. Déjalo en # mientras no exista.", pattern: ['^(#|/|https?://)', "Empieza con #, / o https://"] }
+          - name: contacto
+            label: Contacto
+            widget: object
+            i18n: true
+            fields:
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 70 }
+              - { name: texto, label: Texto, widget: text, i18n: true, required: false, maxlength: 300 }
+              - { name: ciudad, label: Ciudad y departamento, widget: string, i18n: duplicate, maxlength: 60 }

@@ -3,7 +3,16 @@ import type { GetStaticPaths } from 'astro';
 import { getEntry } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import Hero from '@/components/sections/Hero.astro';
-import Planes from '@/components/sections/Planes.astro';
+import Cuerda from '@/components/sections/Cuerda.astro';
+import Quienes from '@/components/sections/Quienes.astro';
+import Sonido from '@/components/sections/Sonido.astro';
+import Integrantes from '@/components/sections/Integrantes.astro';
+import Trayectoria from '@/components/sections/Trayectoria.astro';
+import Aliados from '@/components/sections/Aliados.astro';
+import Rueda from '@/components/sections/Rueda.astro';
+import Escuchanos from '@/components/sections/Escuchanos.astro';
+import Ficha from '@/components/sections/Ficha.astro';
+import Contacto from '@/components/sections/Contacto.astro';
 import { locales, localeSegment, type Locale } from '@/i18n/config';
 import { whatsappLink } from '@/lib/whatsapp';
 
@@ -21,18 +30,32 @@ if (!settings || !home) {
   throw new Error(`Missing content for locale "${locale}": settings/${locale}/general.yaml or pages/${locale}/home.yaml`);
 }
 
-const { seo, hero, planes } = home.data;
+const { seo, hero, quienes, sonido, integrantes, trayectoria, aliados, rueda, escuchanos, ficha, contacto } = home.data;
 const whatsappUrl = whatsappLink(settings.data.whatsapp, settings.data.whatsapp_mensaje);
 ---
 
-<Base locale={locale} title={seo?.titulo} description={seo?.descripcion ?? hero.subtitulo} image={seo?.imagen}>
+<Base locale={locale} title={seo?.titulo} description={seo?.descripcion} image={seo?.imagen}>
   <Hero
     titulo={hero.titulo}
-    subtitulo={hero.subtitulo}
-    cta={hero.cta}
-    whatsappUrl={whatsappUrl}
+    cartelera={hero.cartelera}
+    frase={hero.frase}
+    ctaEscuchar={hero.cta_escuchar}
+    ctaFicha={hero.cta_ficha}
     fondo={hero.fondo}
     fondoAlt={hero.fondo_alt}
   />
-  <Planes locale={locale} planes={planes} ctaText={hero.cta} whatsappUrl={whatsappUrl} />
+  <Cuerda class="bg-background text-musgo" />
+  <Quienes quienes={quienes} />
+  <Sonido sonido={sonido} />
+  <Cuerda class="bg-background text-musgo" />
+  <Integrantes integrantes={integrantes} />
+  <Trayectoria locale={locale} trayectoria={trayectoria} />
+  <Aliados aliados={aliados} />
+  <Cuerda class="bg-background text-paramo" />
+  <Rueda rueda={rueda} />
+  <Cuerda class="bg-mandarina text-paramo" />
+  <Escuchanos locale={locale} escuchanos={escuchanos} />
+  <Ficha locale={locale} ficha={ficha} />
+  <Cuerda class="bg-background text-musgo" />
+  <Contacto locale={locale} contacto={contacto} settings={settings.data} whatsappUrl={whatsappUrl} />
 </Base>

@@ -1,0 +1,39 @@
+---
+import Fondo from '@/components/figuras/Fondo.astro';
+// Partners as text wordmarks (no logo files exist yet). If a partner has a logo it is shown
+// in a single height and in monochrome; otherwise its name is typeset. No cards.
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  aliados: CollectionEntry<'pages'>['data']['aliados'];
+}
+
+const { aliados } = Astro.props;
+---
+
+<section id="aliados" class="relative isolate overflow-hidden scroll-mt-24 px-6 pb-20 md:pb-32" aria-labelledby="aliados-title">
+  <Fondo preset="aliados" />
+  <div class="mx-auto max-w-6xl">
+    <h2 id="aliados-title" class="type-headline">{aliados.titulo}</h2>
+    {aliados.texto && <p class="mt-5 max-w-[65ch] text-muted-foreground">{aliados.texto}</p>}
+    <ul class="mt-10 flex flex-wrap items-center gap-x-10 gap-y-6 border-t border-border pt-8">
+      {
+        aliados.lista.map((aliado) => (
+          <li class="flex min-h-10 items-center">
+            {aliado.logo ? (
+              <Image
+                src={aliado.logo}
+                alt={aliado.logo_alt ?? aliado.nombre}
+                height={80}
+                class="h-10 w-auto object-contain opacity-90 grayscale contrast-125"
+              />
+            ) : (
+              <span class="font-heading text-xl font-semibold [font-variation-settings:'wdth'_90]">{aliado.nombre}</span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

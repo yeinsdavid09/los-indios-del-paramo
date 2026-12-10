@@ -29,20 +29,20 @@ const ui = useTranslations(locale);
 const isExternal = (href: string) => /^https?:\/\//.test(href);
 ---
 
-<header class="fixed inset-x-0 top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur">
+<header class="theme-cold fixed inset-x-0 top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
   <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6">
-    <a href={homePath(locale)} class="flex min-h-11 items-center font-heading text-lg font-semibold">
-      {logo ? <Image src={logo} alt={nombre} height={32} class="h-8 w-auto" loading="eager" /> : nombre}
+    <a href={homePath(locale)} class="flex min-h-11 shrink-0 items-center font-heading text-lg font-semibold">
+      {logo ? <Image src={logo} alt={nombre} height={40} class="h-9 w-auto" loading="eager" /> : nombre}
     </a>
 
-    <nav aria-label={ui.mainNav} class="hidden md:block">
+    <nav aria-label={ui.mainNav} class="hidden xl:block">
       <ul class="flex items-center gap-1">
         {
           links.map((link) => (
             <li>
               <a
                 href={link.href}
-                class="inline-flex min-h-11 items-center rounded-md px-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                class="inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-3 font-heading text-base font-semibold [font-variation-settings:'wdth'_90] text-muted-foreground transition-colors hover:text-foreground"
                 {...(isExternal(link.href) && { target: '_blank', rel: 'noopener noreferrer' })}
               >
                 {link.texto}
@@ -53,11 +53,11 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
       </ul>
     </nav>
 
-    <div class="hidden items-center gap-2 md:flex">
+    <div class="hidden items-center gap-2 xl:flex">
       <LanguageSwitcher locale={locale} />
       {
         ctaText && (
-          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class={buttonVariants({ size: 'lg' })}>
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class={buttonVariants({ size: 'lg', className: 'type-button h-10 px-4' })}>
             <MessageCircle aria-hidden="true" />
             {ctaText}
             <span class="sr-only">{ui.opensInNewTab}</span>
@@ -68,7 +68,7 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
 
     <button
       type="button"
-      class={buttonVariants({ variant: 'ghost', size: 'icon-lg', className: 'size-11 md:hidden' })}
+      class={buttonVariants({ variant: 'ghost', size: 'icon-lg', className: 'size-11 xl:hidden' })}
       aria-label={ui.openMenu}
       aria-controls="mobile-menu"
       aria-expanded="false"
@@ -79,7 +79,7 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
   </div>
 </header>
 
-<dialog id="mobile-menu" class="mobile-menu bg-background text-foreground" aria-label={ui.mainNav}>
+<dialog id="mobile-menu" class="mobile-menu theme-cold bg-background text-foreground" aria-label={ui.mainNav}>
   <div class="flex h-full flex-col gap-6 p-6">
     <div class="flex items-center justify-between">
       <span class="font-heading text-lg font-semibold">{nombre}</span>
@@ -200,7 +200,7 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
     });
 
     // Close if the viewport grows to the desktop layout while open.
-    window.matchMedia('(min-width: 48rem)').addEventListener('change', (event) => {
+    window.matchMedia('(min-width: 80rem)').addEventListener('change', (event) => {
       if (event.matches && dialog.open) dialog.close();
     });
   }

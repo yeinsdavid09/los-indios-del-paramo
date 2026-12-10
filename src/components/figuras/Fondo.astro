@@ -1,0 +1,81 @@
+---
+// Faint highland silhouettes behind a section's content (DESIGN.md, "Background figures").
+// The parent section must be `relative isolate overflow-hidden`; figures sit at -z-10,
+// above the section background and below its content. Desktop shows every figure;
+// figures marked `wide` are hidden on small screens to keep text clear.
+import Figura, { type FiguraName } from './Figura.astro';
+
+type Item = { name: FiguraName; class: string; wide?: boolean };
+
+const presets = {
+  inicio: [
+    { name: 'cordillera', class: 'bottom-0 left-0 w-full' },
+    { name: 'frailejon', class: 'right-[6%] bottom-0 h-[46%]', wide: true },
+    { name: 'frailejon', class: 'right-[18%] bottom-0 h-[30%] -scale-x-100', wide: true },
+    { name: 'frailejon', class: 'right-[26%] bottom-0 h-[20%]', wide: true },
+    { name: 'condor', class: 'top-[16%] right-[8%] w-48 -rotate-6', wide: true },
+  ],
+  quienes: [
+    { name: 'frailejon', class: '-right-6 bottom-0 h-72' },
+    { name: 'frailejon', class: 'right-24 bottom-0 h-44 -scale-x-100', wide: true },
+    { name: 'condor', class: 'top-10 left-[42%] w-56 rotate-3', wide: true },
+    { name: 'tiple', class: '-left-4 top-1/3 h-56 -rotate-12', wide: true },
+  ],
+  sonido: [
+    { name: 'bandola', class: 'right-6 top-8 h-60 rotate-12' },
+    { name: 'guacharaca', class: 'right-44 bottom-6 h-56 -rotate-6', wide: true },
+    { name: 'gaita', class: '-left-2 bottom-10 h-72 rotate-[20deg]', wide: true },
+    { name: 'maraca', class: 'right-[30%] top-6 h-32 -rotate-12', wide: true },
+  ],
+  integrantes: [
+    { name: 'oso', class: '-right-10 top-6 w-72' },
+    { name: 'frailejon', class: '-left-6 bottom-0 h-64', wide: true },
+    { name: 'colibri', class: 'left-[40%] top-10 w-28 -rotate-6', wide: true },
+  ],
+  trayectoria: [
+    { name: 'condor', class: 'right-4 top-10 w-64 -rotate-3' },
+    { name: 'tambor', class: '-right-6 bottom-24 h-52 rotate-6', wide: true },
+    { name: 'tiple', class: 'right-36 top-1/2 h-60 -rotate-[18deg]', wide: true },
+    { name: 'frailejon', class: 'right-16 bottom-0 h-40 -scale-x-100', wide: true },
+  ],
+  aliados: [
+    { name: 'cordillera', class: 'bottom-0 left-0 w-full' },
+    { name: 'colibri', class: 'right-10 top-6 w-24 -scale-x-100' },
+  ],
+  rueda: [
+    { name: 'tambor', class: '-left-8 top-10 h-60 -rotate-12' },
+    { name: 'maraca', class: 'right-10 top-8 h-36 rotate-[20deg]', wide: true },
+    { name: 'gaita', class: 'right-28 top-0 h-64 -rotate-[25deg]', wide: true },
+    { name: 'guacharaca', class: 'left-[45%] -bottom-10 h-56 rotate-[80deg]', wide: true },
+  ],
+  escuchanos: [
+    { name: 'bandola', class: 'right-8 top-6 h-56 -rotate-12' },
+    { name: 'tiple', class: 'right-40 top-16 h-52 rotate-12', wide: true },
+  ],
+  ficha: [
+    { name: 'oso', class: '-right-8 bottom-10 w-80 -scale-x-100', wide: true },
+    { name: 'frailejon', class: 'right-[30%] bottom-0 h-48', wide: true },
+    { name: 'colibri', class: 'right-12 top-4 w-24' },
+  ],
+  contacto: [
+    { name: 'cordillera', class: 'bottom-0 left-0 w-full' },
+    { name: 'frailejon', class: 'right-8 bottom-0 h-64' },
+    { name: 'frailejon', class: 'right-36 bottom-0 h-40 -scale-x-100', wide: true },
+    { name: 'condor', class: 'right-[20%] top-10 w-52 rotate-6', wide: true },
+  ],
+} satisfies Record<string, Item[]>;
+
+interface Props {
+  preset: keyof typeof presets;
+}
+
+const items: Item[] = presets[Astro.props.preset];
+---
+
+<div class="figuras pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+  {
+    items.map((item) => (
+      <Figura name={item.name} class:list={['absolute', item.wide && 'hidden md:block', item.class]} />
+    ))
+  }
+</div>
