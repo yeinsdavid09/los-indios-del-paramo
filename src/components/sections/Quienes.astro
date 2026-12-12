@@ -2,7 +2,9 @@
 import Fondo from '@/components/figuras/Fondo.astro';
 // Who the group is, in warm first-person Spanish, with the group portrait beside it.
 import { Image } from 'astro:assets';
+import { Mountain } from 'lucide-react';
 import type { CollectionEntry } from 'astro:content';
+import SectionHeading from '@/components/layout/SectionHeading.astro';
 
 interface Props {
   quienes: CollectionEntry<'pages'>['data']['quienes'];
@@ -16,9 +18,12 @@ const [intro, ...paragraphs] = quienes.parrafos;
   <Fondo preset="quienes" />
   <div class="mx-auto grid max-w-6xl gap-12 md:grid-cols-[1.2fr_1fr] md:items-start md:gap-16">
     <div>
-      <h2 id="quienes-title" class="type-headline">{quienes.titulo}</h2>
-      <p class="type-title mt-6 text-muted-foreground">{quienes.bio}</p>
-      <div class="mt-8 max-w-[65ch] space-y-5">
+      <SectionHeading id="quienes-title">
+        <Mountain slot="icon" aria-hidden="true" className="size-5 md:size-6" />
+        {quienes.titulo}
+      </SectionHeading>
+      <p data-reveal class="type-title mt-6 text-muted-foreground">{quienes.bio}</p>
+      <div data-reveal class="mt-8 max-w-[65ch] space-y-5">
         <p>{intro}</p>
         {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
       </div>
@@ -26,6 +31,7 @@ const [intro, ...paragraphs] = quienes.parrafos;
     {
       quienes.foto && (
         <Image
+          data-reveal
           src={quienes.foto}
           alt={quienes.foto_alt ?? ''}
           widths={[480, 800, 1100]}

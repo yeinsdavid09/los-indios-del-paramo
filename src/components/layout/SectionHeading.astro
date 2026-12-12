@@ -1,0 +1,21 @@
+---
+// Section title with an optional icon, so every section opens the same way.
+// Pass the icon in the `icon` slot: <Tag slot="icon" aria-hidden="true" className="size-5 md:size-6" />
+interface Props {
+  /** Id for the section's aria-labelledby. */
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<div class="flex items-center gap-3 md:gap-4" data-reveal>
+  {
+    Astro.slots.has('icon') && (
+      <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-[2px] md:size-14 bg-primary text-primary-foreground">
+        <slot name="icon" />
+      </span>
+    )
+  }
+  <h2 id={id} class="type-headline"><slot /></h2>
+</div>

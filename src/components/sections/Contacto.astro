@@ -2,8 +2,9 @@
 import Fondo from '@/components/figuras/Fondo.astro';
 // Warm close: how to book the group. Phone, email and networks come from the general
 // settings so there is one place to edit them (the footer reads the same values).
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin, MessagesSquare, Phone } from 'lucide-react';
 import type { CollectionEntry } from 'astro:content';
+import SectionHeading from '@/components/layout/SectionHeading.astro';
 import SocialIcon from '@/components/layout/SocialIcon.astro';
 import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/ui';
@@ -28,9 +29,12 @@ const linkClass = 'inline-flex min-h-11 max-w-full items-center gap-3 [overflow-
 <section id="contacto" class="relative isolate overflow-hidden theme-warm scroll-mt-16 px-6 section-y" aria-labelledby="contacto-title">
   <Fondo preset="contacto" />
   <div class="mx-auto max-w-6xl">
-    <h2 id="contacto-title" class="type-headline">{contacto.titulo}</h2>
-    {contacto.texto && <p class="mt-5 max-w-[65ch] text-xl">{contacto.texto}</p>}
-    <ul class="mt-10 space-y-2 border-t border-border pt-8 text-xl">
+    <SectionHeading id="contacto-title">
+      <MessagesSquare slot="icon" aria-hidden="true" className="size-5 md:size-6" />
+      {contacto.titulo}
+    </SectionHeading>
+    {contacto.texto && <p data-reveal class="mt-5 max-w-[65ch] text-xl">{contacto.texto}</p>}
+    <ul data-reveal class="mt-10 space-y-2 border-t border-border pt-8 text-xl">
       <li>
         <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class={linkClass}>
           <Phone aria-hidden="true" className="size-5" />

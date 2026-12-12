@@ -1,9 +1,12 @@
 ---
 import Fondo from '@/components/figuras/Fondo.astro';
 // Partners: logos in their own colors at one shared height; a partner without a logo
-// gets its name typeset instead. With a url, the mark links to the partner's site. No cards.
+// gets its name typeset instead. With a url, the mark links to the partner's site and carries
+// a small arrow, so it reads as a link on touch screens too. No cards.
 import { Image } from 'astro:assets';
+import { ArrowUpRight, Handshake } from 'lucide-react';
 import type { CollectionEntry } from 'astro:content';
+import SectionHeading from '@/components/layout/SectionHeading.astro';
 import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/ui';
 
@@ -19,17 +22,20 @@ const ui = useTranslations(locale);
 <section id="aliados" class="relative isolate overflow-hidden scroll-mt-24 px-6 pb-20 md:pb-32" aria-labelledby="aliados-title">
   <Fondo preset="aliados" />
   <div class="mx-auto max-w-6xl">
-    <h2 id="aliados-title" class="type-headline">{aliados.titulo}</h2>
-    {aliados.texto && <p class="mt-5 max-w-[65ch] text-muted-foreground">{aliados.texto}</p>}
+    <SectionHeading id="aliados-title">
+      <Handshake slot="icon" aria-hidden="true" className="size-5 md:size-6" />
+      {aliados.titulo}
+    </SectionHeading>
+    {aliados.texto && <p data-reveal class="mt-5 max-w-[65ch] text-muted-foreground">{aliados.texto}</p>}
     <ul class="mt-10 flex flex-wrap items-center justify-center gap-x-12 gap-y-8 border-t border-border pt-8">
       {
         aliados.lista.map((aliado) => {
           const Tag = aliado.url ? 'a' : 'span';
           const link = aliado.url
-            ? { href: aliado.url, target: '_blank', rel: 'noopener noreferrer', class: 'flex rounded-[2px] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring' }
+            ? { href: aliado.url, target: '_blank', rel: 'noopener noreferrer', class: 'flex gap-1 rounded-[2px] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring' }
             : { class: 'flex' };
           return (
-            <li class="flex min-h-14 items-center md:min-h-20">
+            <li data-reveal class="flex min-h-14 items-center md:min-h-20">
               <Tag {...link}>
                 {aliado.logo ? (
                   <Image
@@ -41,7 +47,12 @@ const ui = useTranslations(locale);
                 ) : (
                   <span class="font-heading text-xl font-semibold [font-variation-settings:'wdth'_90]">{aliado.nombre}</span>
                 )}
-                {aliado.url && <span class="sr-only">{ui.opensInNewTab}</span>}
+                {aliado.url && (
+                  <>
+                    <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+                    <span class="sr-only">{ui.opensInNewTab}</span>
+                  </>
+                )}
               </Tag>
             </li>
           );

@@ -139,3 +139,39 @@ Registro de decisiones técnicas. La más reciente va al final.
 - **Decision:** the hero title is "María Mandarine y Los Indios del Páramo" and the separate billing line (`hero.cartelera`) is removed from schema, CMS and component. The title is broken into fixed lines of up to 11 characters so the width animation never re-wraps it. Updates D-015: the full name is now `settings.nombre` (browser tab, footer, SEO); only the header logo uses the new optional `settings.nombre_corto`, "Los Indios del Páramo".
 - **Why:** the client asked for the full name; showing it twice in the hero was redundant.
 - **Also:** "Escúchanos" embeds Spotify's player for `spotify_url` (lazy-loaded iframe). Background autoplay was ruled out: browsers block audio with sound until the visitor interacts, and the audio file is not available outside the streaming platforms.
+
+## D-024 · Convenciones fijas de todos los sitios del desarrollador (2026-12-10)
+- **Contexto:** son pedidos que se repiten en cada proyecto nuevo. Quedan en el template para no tener que volver a pedirlos.
+- **Decisión:**
+  - **Derechos reservados centrados en mobile:** la barra inferior del footer va centrada (`text-center`) en mobile y dividida izquierda/derecha desde `sm`. En mobile lleva espacio inferior extra, y en tablet espacio a la derecha, para que los dos botones flotantes (WhatsApp y música) no la tapen.
+  - **Crédito del desarrollador** en el footer de todos los sitios: "Desarrollado por @yeinsdavidllano" / "Developed by @yeinsdavidllano", con enlace a `https://instagram.com/yeinsdavidllano` (sin la @). Está en `siteConfig.credit` (`src/config/site.ts`) y en `developedBy` (`src/i18n/ui.ts`). No se edita desde el panel.
+  - **Banderas en el selector de idioma:** España para `es` y Estados Unidos para `en`, junto al código. Son SVG en línea (`components/layout/Flag.astro`), no emojis, porque Windows no muestra las banderas emoji. Cada idioma se asocia a su bandera en `localeFlags` de `src/i18n/config.ts`. Para agregar un idioma, primero hay que dibujar su bandera en `Flag.astro`.
+  - **Iconos en "Síguenos":** cada red social lleva un icono de línea al lado del nombre (`components/layout/SocialIcon.astro`), con el mismo estilo de los demás iconos del sitio (Lucide: trazo de 2 px, color del texto). No se usan los logos oficiales rellenos ni sus colores de marca, porque desentonan con el resto. Lucide ya no trae iconos de marcas, así que los trazos están copiados en el componente: Instagram, Facebook, YouTube y LinkedIn de versiones anteriores de Lucide (licencia ISC), X de Tabler Icons (MIT) y TikTok dibujado en el mismo estilo. Para sumar una red, hay que agregarla en `socialNetworks` (`content.config.ts`), en el `select` de `config.yml` y en `SocialIcon.astro`.
+- **Origen:** es la D-015 del template, renumerada porque ese número ya existía aquí. Reemplaza las banderas PNG anteriores.
+- **Propio de este sitio:** `SocialIcon.astro` conserva su versión y su prop `red`, que ya cumplía la regla.
+
+## D-025 · Movimiento, iconos, accesibilidad y SEO estándar en todos los sitios (2026-12-11)
+- **Contexto:** muchos visitantes no reconocen que algo es clicable si no se mueve, y se pierden al explorar. En celular no existe el hover, así que los efectos al pasar el mouse no alcanzan.
+- **Decisión sobre movimiento:**
+  - Las secciones aparecen al hacer scroll: se agrega `data-reveal` a cada bloque o tarjeta, y los hermanos entran escalonados. Lo que está arriba de todo usa la clase `motion-enter`.
+  - Los botones de WhatsApp usan `CtaLink.astro`: icono, texto y flecha. Con `data-attention` un brillo recorre el botón y la flecha se mueve cada vez que entra en pantalla. Se usa en un solo botón destacado por grupo, para que no compitan.
+  - La portada termina con un enlace "Ver más" animado hacia la sección siguiente (`nextHref`).
+  - Las pistas se repiten 3 veces y paran antes de 5 segundos. WCAG 2.2.2 (nivel A) exige un control de pausa para lo que se mueve más tiempo, así que no deben ser infinitas.
+  - Son animaciones CSS (`styles/motion.css`) activadas por `scripts/motion.ts`. `motion/mini` queda para animaciones a medida de cada cliente (complementa D-009).
+  - El contenido nunca se oculta en el HTML, solo desde el script. Sin JavaScript, para los bots y con movimiento reducido, se ve todo.
+- **Decisión sobre iconos:** títulos de sección con `SectionHeading.astro` y su icono, e iconos de Lucide en listas, enlaces y botones. Son decorativos (`aria-hidden`) y acompañan al texto, no lo reemplazan.
+- **Decisión sobre SEO e IA:**
+  - `robots.txt` abierto a buscadores y bots de IA. No bloquea `/admin/`: esa página ya tiene `noindex`, y un bot necesita poder leerla para verlo.
+  - JSON-LD con el negocio, el sitio y las ofertas. Cada sección nueva agrega sus datos con `structuredData` de `Base.astro` (por ejemplo, `FAQPage`).
+  - `hreflang` incluye `x-default`. Las páginas `noindex` no llevan canonical ni hreflang.
+  - `llms.txt` generado desde el CMS. Es una propuesta sin adopción confirmada por los grandes buscadores: cuesta poco, pero lo que más pesa es el HTML estático y los datos estructurados.
+  - El build avisa si falta `site`, porque sin ese dato no hay canonical, hreflang, imagen para compartir ni sitemap.
+- **Origen:** es la D-016 del template, renumerada.
+- **Propio de este sitio:**
+  - El nombre del hero y las cuerdas conservan su animación; no llevan `data-reveal` ni `motion-enter`. La frase del hero tampoco: en celular es el elemento LCP y el fundido lo retrasaba; solo entran los botones.
+  - El reproductor de Spotify se carga al acercarse a su sección o al tocar el botón flotante, no al abrir la página: pesaba en el rendimiento y dejaba cookies de terceros. Esto también corrige que el botón no sonara desde la portada (el iframe de Spotify es `lazy`).
+  - `SectionHeading.astro` usa `type-headline` y esquinas de 2 px, según DESIGN.md.
+  - Los logos de aliados con enlace llevan una flecha pequeña, para que se note que se pueden tocar.
+  - JSON-LD: `MusicRecording` (el sencillo) y `Person` por cada integrante confirmado. Los marcadores "Integrante A" a "Integrante E" se excluyen. La trayectoria no se publica como `Event` porque algunos meses son provisionales (D-021). No hay planes ni preguntas frecuentes, así que no hay `OfferCatalog` ni `FAQPage`.
+  - `llms.txt` suma la historia, el sencillo y los formatos.
+- **Reemplaza** la regla de DESIGN.md que prohibía las apariciones por sección.

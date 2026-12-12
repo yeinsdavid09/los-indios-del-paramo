@@ -14,6 +14,8 @@ import Escuchanos from '@/components/sections/Escuchanos.astro';
 import Ficha from '@/components/sections/Ficha.astro';
 import Contacto from '@/components/sections/Contacto.astro';
 import { locales, localeSegment, type Locale } from '@/i18n/config';
+import { placeholderLetter } from '@/lib/members';
+import { businessId } from '@/lib/structured-data';
 import { whatsappLink } from '@/lib/whatsapp';
 
 export const getStaticPaths = (() =>
@@ -32,16 +34,38 @@ if (!settings || !home) {
 
 const { seo, hero, quienes, sonido, integrantes, trayectoria, aliados, rueda, escuchanos, ficha, contacto } = home.data;
 const whatsappUrl = whatsappLink(settings.data.whatsapp, settings.data.whatsapp_mensaje);
+
+// The single and the confirmed members as schema.org nodes, linked to the group. The
+// timeline is left out: some of its months are provisional (D-021).
+const group = { '@id': businessId(Astro.site) };
+const song = {
+  '@type': 'MusicRecording',
+  name: escuchanos.cancion,
+  url: escuchanos.spotify_url,
+  sameAs: [escuchanos.youtube_url],
+  byArtist: group,
+};
+const members = integrantes.lista
+  .filter((member) => !placeholderLetter(member.nombre))
+  .map((member) => ({ '@type': 'Person', name: member.nombre, description: member.rol, memberOf: group }));
 ---
 
-<Base locale={locale} title={seo?.titulo} description={seo?.descripcion} image={seo?.imagen}>
+<Base
+  locale={locale}
+  title={seo?.titulo}
+  description={seo?.descripcion}
+  image={seo?.imagen}
+  structuredData={[song, ...members]}
+>
   <Hero
+    locale={locale}
     titulo={hero.titulo}
     frase={hero.frase}
     ctaEscuchar={hero.cta_escuchar}
     ctaFicha={hero.cta_ficha}
     fondo={hero.fondo}
     fondoAlt={hero.fondo_alt}
+    nextHref="#quienes"
   />
   <Cuerda class="bg-background text-musgo" />
   <Quienes quienes={quienes} />

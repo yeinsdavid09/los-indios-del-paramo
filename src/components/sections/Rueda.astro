@@ -3,7 +3,9 @@ import Fondo from '@/components/figuras/Fondo.astro';
 // Warm section: the photo wall of real stages and people. A CSS-columns wall keeps each
 // photo at its own proportion (stage landscapes and phone portraits) without cropping faces.
 import { Image } from 'astro:assets';
+import { PartyPopper } from 'lucide-react';
 import type { CollectionEntry } from 'astro:content';
+import SectionHeading from '@/components/layout/SectionHeading.astro';
 
 interface Props {
   rueda: CollectionEntry<'pages'>['data']['rueda'];
@@ -15,12 +17,15 @@ const { rueda } = Astro.props;
 <section id="rueda" class="relative isolate overflow-hidden theme-warm scroll-mt-16 px-6 section-y" aria-labelledby="rueda-title">
   <Fondo preset="rueda" />
   <div class="mx-auto max-w-6xl">
-    <h2 id="rueda-title" class="type-headline">{rueda.titulo}</h2>
-    {rueda.texto && <p class="mt-5 max-w-[65ch] text-xl">{rueda.texto}</p>}
+    <SectionHeading id="rueda-title">
+      <PartyPopper slot="icon" aria-hidden="true" className="size-5 md:size-6" />
+      {rueda.titulo}
+    </SectionHeading>
+    {rueda.texto && <p data-reveal class="mt-5 max-w-[65ch] text-xl">{rueda.texto}</p>}
     <ul class="mt-12 columns-2 gap-3 md:gap-4 lg:columns-3">
       {
         rueda.fotos.map((item) => (
-          <li class="mb-3 break-inside-avoid md:mb-4">
+          <li data-reveal class="mb-3 break-inside-avoid md:mb-4">
             <Image
               src={item.foto}
               alt={item.foto_alt}

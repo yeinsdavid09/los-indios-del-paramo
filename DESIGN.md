@@ -84,7 +84,7 @@ The base is cool, not cream. The only warm color is the music.
 **Body:** Literata, a book serif for the history and the descriptions. It is clearly distinct from the display.
 
 ### Hierarchy
-- **Display** (800, `wdth` 62, clamp 3–7rem): the hero only. On load, the name opens from `wdth` 50 to 62 once, like a drum being tensioned. This is the page's single orchestrated motion.
+- **Display** (800, `wdth` 62, clamp 3–7rem): the hero only. On load, the name opens from `wdth` 50 to 62 once, like a drum being tensioned. This is the page's signature motion.
 - **Headline** (750, `wdth` 75): section H2.
 - **Title** (650, `wdth` 90): names of events, instruments and partners.
 - **Body** (Literata 400, 1.125rem, line-height 1.7, max 65ch).
@@ -146,8 +146,10 @@ Every section carries faint silhouettes of the highlands behind its content, so 
 
 ## Motion
 
-- One orchestrated moment: the hero name widening on load (`wdth` 50 to 62, 900ms, `easeOutExpo` `[0.16, 1, 0.3, 1]`). The name stays at full opacity from the first paint (it is the LCP element).
-- The cuerda draws once (`stroke-dashoffset`) when a divider enters the viewport. No per-section fade-ins.
+- Signature moment: the hero name widening on load (`wdth` 50 to 62, 900ms, `easeOutExpo` `[0.16, 1, 0.3, 1]`). The name stays at full opacity from the first paint (it is the LCP element).
+- The cuerda draws once (`stroke-dashoffset`) when a divider enters the viewport.
+- Section blocks fade in once on scroll (`data-reveal`), and the hero buttons on load (`motion-enter`). Quiet, shared with every site from the template (D-025); never on the hero name or phrase (a fade delays the LCP), nor stacked on the cuerda.
+- Short "you can tap this" hints (`data-attention`) run 3 times on one main action per group.
 - Everything is disabled with `prefers-reduced-motion`.
 
 ## Do's and Don'ts

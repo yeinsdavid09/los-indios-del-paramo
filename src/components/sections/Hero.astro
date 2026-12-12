@@ -1,23 +1,30 @@
 ---
-// Cold opening of the page: a night stage photo under a dark overlay, the group's name
-// (the LCP element, fully opaque from the first paint) and the one orchestrated motion:
-// the name widening from wdth 50 to 62 like a drum being tensioned.
+// Cold opening of the page: a night stage photo under a dark overlay and the group's name
+// (fully opaque from the first paint), widening from wdth 50 to 62 like a
+// drum being tensioned. The phrase stays still (it can be the LCP element on phones, and a
+// fade delays it); only the buttons enter.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import { FileText, Headphones } from 'lucide-react';
+import { ChevronDown, FileText, Headphones } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
 import Fondo from '@/components/figuras/Fondo.astro';
+import type { Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
 
 interface Props {
+  locale: Locale;
   titulo: string;
   frase: string;
   ctaEscuchar: string;
   ctaFicha: string;
   fondo: ImageMetadata;
   fondoAlt: string;
+  /** Anchor of the section below, for the "see more" hint. */
+  nextHref?: string;
 }
 
-const { titulo, frase, ctaEscuchar, ctaFicha, fondo, fondoAlt } = Astro.props;
+const { locale, titulo, frase, ctaEscuchar, ctaFicha, fondo, fondoAlt, nextHref } = Astro.props;
+const ui = useTranslations(locale);
 
 // The name is broken into fixed lines of up to 11 characters (one word if longer), so
 // widening the letters never re-wraps it and the longest line fits a 375px screen.
@@ -42,7 +49,7 @@ const lines = titulo.split(' ').reduce<string[]>((acc, word) => {
   <div class="absolute inset-0 -z-10 bg-gradient-to-t from-paramo from-10% via-paramo/70 via-50% to-paramo/50"></div>
   <Fondo preset="inicio" />
 
-  <div class="mx-auto w-full max-w-6xl px-6 pt-32 pb-16 md:pb-24">
+  <div class="mx-auto w-full max-w-6xl px-6 pt-32 pb-24">
     <h1 class="type-display text-foreground" data-hero-name>
       {
         lines.map((line, index) => (
@@ -54,7 +61,7 @@ const lines = titulo.split(' ').reduce<string[]>((acc, word) => {
       }
     </h1>
     <p class="mt-6 max-w-xl text-xl italic text-foreground md:text-2xl">«{frase}»</p>
-    <div class="mt-10 flex flex-wrap gap-3">
+    <div class="motion-enter mt-10 flex flex-wrap gap-3">
       <a href="#escuchanos" class={buttonVariants({ size: 'lg', className: 'type-button h-12 px-6' })}>
         <Headphones aria-hidden="true" />
         {ctaEscuchar}
@@ -72,6 +79,18 @@ const lines = titulo.split(' ').reduce<string[]>((acc, word) => {
       </a>
     </div>
   </div>
+  {
+    nextHref && (
+      <a
+        href={nextHref}
+        data-attention
+        class="absolute bottom-4 left-1/2 inline-flex min-h-11 -translate-x-1/2 items-center gap-1.5 rounded-md px-3 font-heading text-base font-semibold [font-variation-settings:'wdth'_90] text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring"
+      >
+        {ui.scrollHint}
+        <ChevronDown aria-hidden="true" className="motion-nudge-y size-5" />
+      </a>
+    )
+  }
 </section>
 
 <script>

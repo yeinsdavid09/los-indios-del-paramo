@@ -11,7 +11,8 @@ import { locales, defaultLocale } from './src/i18n/config.ts';
 export default defineConfig({
   // Set per client to the production domain, e.g. 'https://marcaejemplo.com'.
   // Required for canonical URLs, hreflang links, og:image and the sitemap.
-  // site: 'https://example.com',
+  // Temporary Cloudflare address: replace it when the group has its own domain.
+  site: 'https://los-indios-del-paramo.yeinsdavid09.workers.dev',
   output: 'static',
 
   // Self-hosted at build time (D-016). Display: Anybody with its width axis; body: Literata.
@@ -40,6 +41,14 @@ export default defineConfig({
   ],
   integrations: [
     react(),
+    {
+      name: 'warn-missing-site',
+      hooks: {
+        'astro:config:done': ({ config, logger }) => {
+          if (!config.site) logger.warn('`site` is not set: no canonical, hreflang, og:image or sitemap. Set it before delivery.');
+        },
+      },
+    },
     sitemap({
       i18n: {
         defaultLocale,

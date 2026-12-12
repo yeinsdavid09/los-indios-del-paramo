@@ -4,7 +4,10 @@ import Fondo from '@/components/figuras/Fondo.astro';
 // so the roster reads as finished until the real photo arrives. Placeholders named
 // "Integrante A".."Integrante E" show their letter, not the shared first letter.
 import { Image } from 'astro:assets';
+import { Users } from 'lucide-react';
 import type { CollectionEntry } from 'astro:content';
+import SectionHeading from '@/components/layout/SectionHeading.astro';
+import { placeholderLetter } from '@/lib/members';
 
 interface Props {
   integrantes: CollectionEntry<'pages'>['data']['integrantes'];
@@ -12,21 +15,21 @@ interface Props {
 
 const { integrantes } = Astro.props;
 
-const monogram = (name: string) => {
-  const placeholder = name.match(/^Integrante\s+(\p{L})$/iu);
-  return (placeholder ? placeholder[1] : name.trim().charAt(0)).toLocaleUpperCase();
-};
+const monogram = (name: string) => (placeholderLetter(name) ?? name.trim().charAt(0)).toLocaleUpperCase();
 ---
 
 <section id="integrantes" class="relative isolate overflow-hidden scroll-mt-16 px-6 section-y" aria-labelledby="integrantes-title">
   <Fondo preset="integrantes" />
   <div class="mx-auto max-w-6xl">
-    <h2 id="integrantes-title" class="type-headline">{integrantes.titulo}</h2>
-    {integrantes.texto && <p class="mt-5 max-w-[65ch] text-muted-foreground">{integrantes.texto}</p>}
+    <SectionHeading id="integrantes-title">
+      <Users slot="icon" aria-hidden="true" className="size-5 md:size-6" />
+      {integrantes.titulo}
+    </SectionHeading>
+    {integrantes.texto && <p data-reveal class="mt-5 max-w-[65ch] text-muted-foreground">{integrantes.texto}</p>}
     <ul class="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3">
       {
         integrantes.lista.map((integrante) => (
-          <li>
+          <li data-reveal>
             {integrante.foto ? (
               <Image
                 src={integrante.foto}

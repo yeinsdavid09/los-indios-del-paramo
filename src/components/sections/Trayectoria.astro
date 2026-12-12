@@ -2,8 +2,9 @@
 import Fondo from '@/components/figuras/Fondo.astro';
 // Dated timeline, newest first. Each entry shows month and year, the event name as it
 // is called, and a mandarina trophy when the group won. Text alternative: sr-only label.
-import { Trophy } from 'lucide-react';
+import { CalendarDays, Trophy } from 'lucide-react';
 import type { CollectionEntry } from 'astro:content';
+import SectionHeading from '@/components/layout/SectionHeading.astro';
 import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/ui';
 
@@ -28,12 +29,15 @@ const hitos = [...trayectoria.hitos].sort((a, b) => b.fecha.localeCompare(a.fech
 <section id="trayectoria" class="relative isolate overflow-hidden scroll-mt-24 px-6 pb-20 md:pb-32" aria-labelledby="trayectoria-title">
   <Fondo preset="trayectoria" />
   <div class="mx-auto max-w-6xl">
-    <h2 id="trayectoria-title" class="type-headline">{trayectoria.titulo}</h2>
-    {trayectoria.texto && <p class="mt-5 max-w-[65ch] text-muted-foreground">{trayectoria.texto}</p>}
+    <SectionHeading id="trayectoria-title">
+      <CalendarDays slot="icon" aria-hidden="true" className="size-5 md:size-6" />
+      {trayectoria.titulo}
+    </SectionHeading>
+    {trayectoria.texto && <p data-reveal class="mt-5 max-w-[65ch] text-muted-foreground">{trayectoria.texto}</p>}
     <ol class="mt-10 border-b border-border">
       {
         hitos.map((hito) => (
-          <li class="grid grid-cols-[1.25rem_1fr] gap-x-4 border-t border-border py-6 md:grid-cols-[11rem_1.25rem_1fr] md:gap-x-6">
+          <li data-reveal class="grid grid-cols-[1.25rem_1fr] gap-x-4 border-t border-border py-6 md:grid-cols-[11rem_1.25rem_1fr] md:gap-x-6">
             <p class="type-small col-span-2 font-heading font-semibold whitespace-nowrap text-muted-foreground md:col-span-1">
               <time datetime={hito.fecha}>{formatFecha(hito.fecha)}</time>
             </p>
