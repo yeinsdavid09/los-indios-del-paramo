@@ -2,7 +2,7 @@
 import Fondo from '@/components/figuras/Fondo.astro';
 // Artist profile: the page's one paper object (lana card, soft shadow) with the facts a
 // program officer needs and the dossier download.
-import { Check, Clock, Download, FileText, Mic, Users } from 'lucide-react';
+import { ArrowUpRight, Check, Clock, Download, FileText, ListMusic, Mic, Users } from 'lucide-react';
 import type { CollectionEntry } from 'astro:content';
 import { buttonVariants } from '@/components/ui/button';
 import SectionHeading from '@/components/layout/SectionHeading.astro';
@@ -16,7 +16,8 @@ interface Props {
 
 const { locale, ficha } = Astro.props;
 const ui = useTranslations(locale);
-const isFile = /\.\w{2,4}$/.test(ficha.dossier_url) && !ficha.dossier_url.startsWith('#');
+const isExternal = /^https?:\/\//.test(ficha.dossier_url);
+const isFile = !isExternal && /\.\w{2,4}$/.test(ficha.dossier_url);
 ---
 
 <section id="ficha" class="relative isolate overflow-hidden scroll-mt-24 px-6 pb-20 md:pb-32" aria-labelledby="ficha-title">
@@ -29,53 +30,80 @@ const isFile = /\.\w{2,4}$/.test(ficha.dossier_url) && !ficha.dossier_url.starts
     {ficha.texto && <p data-reveal class="mt-5 max-w-[65ch] text-muted-foreground">{ficha.texto}</p>}
 
     <div data-reveal class="mt-10 grid gap-10 rounded-[2px] border border-border bg-card p-6 text-card-foreground shadow-lg md:grid-cols-2 md:gap-16 md:p-10">
-      <dl class="space-y-8">
-        <div>
-          <dt class="type-title flex items-center gap-2"><Users className="size-5 shrink-0 text-primary" aria-hidden="true" />{ui.musicians}</dt>
-          <dd class="type-display mt-2">{ficha.musicos}</dd>
-        </div>
-        <div>
-          <dt class="type-title flex items-center gap-2"><Clock className="size-5 shrink-0 text-primary" aria-hidden="true" />{ui.formats}</dt>
-          <dd class="mt-3">
-            <ul class="border-b border-border">
-              {
-                ficha.formatos.map((formato) => (
-                  <li class="grid grid-cols-[1fr_auto] items-baseline gap-x-6 border-t border-border py-3">
-                    <span>{formato.nombre}</span>
-                    <span class="font-heading font-semibold whitespace-nowrap text-muted-foreground [font-variation-settings:'wdth'_90]">{formato.duracion}</span>
-                  </li>
-                ))
-              }
-            </ul>
-          </dd>
-        </div>
-      </dl>
       <div class="flex flex-col items-start">
-        <dl>
-          <dt class="type-title flex items-center gap-2"><Mic className="size-5 shrink-0 text-primary" aria-hidden="true" />{ui.rider}</dt>
-          <dd class="mt-3">
-            <ul class="space-y-1.5">
-              {
-                ficha.rider.map((requisito) => (
-                  <li class="flex gap-2">
-                    <Check aria-hidden="true" className="mt-1.5 size-4 shrink-0 text-musgo" />
-                    {requisito}
-                  </li>
-                ))
-              }
-            </ul>
-          </dd>
+        <dl class="w-full space-y-8">
+          <div>
+            <dt class="type-title flex items-center gap-2"><Users className="size-5 shrink-0 text-primary" aria-hidden="true" />{ui.musicians}</dt>
+            <dd class="type-display mt-2">{ficha.musicos}</dd>
+          </div>
+          <div>
+            <dt class="type-title flex items-center gap-2"><Clock className="size-5 shrink-0 text-primary" aria-hidden="true" />{ui.formats}</dt>
+            <dd class="mt-3">
+              <ul class="border-b border-border">
+                {
+                  ficha.formatos.map((formato) => (
+                    <li class="grid grid-cols-[1fr_auto] items-baseline gap-x-6 border-t border-border py-3">
+                      <span>{formato.nombre}</span>
+                      <span class="font-heading font-semibold whitespace-nowrap text-muted-foreground [font-variation-settings:'wdth'_90]">{formato.duracion}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </dd>
+          </div>
         </dl>
         <a
           href={ficha.dossier_url}
-          class={buttonVariants({ size: 'lg', className: 'type-button mt-10 h-12 px-6 md:mt-auto' })}
+          class={buttonVariants({ size: 'lg', className: 'type-button mt-10 h-12 px-6' })}
           {...(isFile && { download: true })}
-          {...(/^https?:\/\//.test(ficha.dossier_url) && { target: '_blank', rel: 'noopener noreferrer' })}
+          {...(isExternal && { target: '_blank', rel: 'noopener noreferrer' })}
         >
-          <Download aria-hidden="true" />
+          {isExternal ? <FileText aria-hidden="true" /> : <Download aria-hidden="true" />}
           {ficha.dossier_texto}
+          {
+            isExternal && (
+              <>
+                <ArrowUpRight aria-hidden="true" />
+                <span class="sr-only">{ui.opensInNewTab}</span>
+              </>
+            )
+          }
         </a>
       </div>
+      <dl>
+        <dt class="type-title flex items-center gap-2"><Mic className="size-5 shrink-0 text-primary" aria-hidden="true" />{ui.rider}</dt>
+        <dd class="mt-3">
+          <ul class="space-y-1.5">
+            {
+              ficha.rider.map((requisito) => (
+                <li class="flex gap-2">
+                  <Check aria-hidden="true" className="mt-1.5 size-4 shrink-0 text-musgo" />
+                  {requisito}
+                </li>
+              ))
+            }
+          </ul>
+        </dd>
+      </dl>
+      {
+        ficha.repertorio && ficha.repertorio.length > 0 && (
+          <div class="border-t border-border pt-8 md:col-span-2">
+            <h3 class="type-title flex items-center gap-2">
+              <ListMusic className="size-5 shrink-0 text-primary" aria-hidden="true" />
+              {ui.repertoire}
+            </h3>
+            <p class="type-small mt-1 text-muted-foreground">{ui.repertoireNote}</p>
+            <ol class="mt-4 md:columns-2 md:gap-16">
+              {ficha.repertorio.map((song) => (
+                <li class="flex break-inside-avoid items-baseline justify-between gap-6 border-t border-border py-2.5">
+                  <span>{song.titulo}</span>
+                  <span class="type-small shrink-0 text-right text-muted-foreground">{song.ritmo}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )
+      }
     </div>
   </div>
 </section>

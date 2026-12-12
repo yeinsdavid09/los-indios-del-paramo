@@ -25,12 +25,14 @@ export const GET: APIRoute = async ({ site }) => {
   ].filter(Boolean);
   const hours = (data.horarios ?? []).map((horario) => `- ${horario.dias}: ${horario.horas}`);
   const formats = ficha.formatos.map((formato) => `- ${formato.nombre}: ${formato.duracion}`);
+  const members = home.data.integrantes.lista.map((member) => `- ${member.nombre}: ${member.rol}`);
   const pages = locales.map((locale) => `- [${data.nombre} (${localeNames[locale]})](${absolute(homePath(locale))})`);
 
   const text = [
     `# ${data.nombre}`,
     `> ${data.descripcion}`,
     `## ${quienes.titulo}\n\n${quienes.parrafos.join('\n\n')}`,
+    `## ${home.data.integrantes.titulo}\n\n${members.join('\n')}`,
     `## ${escuchanos.titulo}\n\n- ${escuchanos.cancion} (Spotify): ${escuchanos.spotify_url}\n- ${escuchanos.cancion} (YouTube): ${escuchanos.youtube_url}`,
     `## ${ui.formats}\n\n${formats.join('\n')}`,
     `## ${ui.contact}\n\n${contact.join('\n')}`,

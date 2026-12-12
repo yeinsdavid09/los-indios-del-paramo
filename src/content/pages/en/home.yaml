@@ -12,47 +12,55 @@ quienes:
   titulo: Who we are
   bio: Singing bullerengue from the heart of the highlands
   parrafos:
-    - We are young people from Tunja who play the music of the Colombian Caribbean. Bullerengue, gaitas and drums sound here, in the cold of the Boyacá highlands.
-    - Our concerts end in a rueda, an open circle. Anyone can join with an instrument, a voice or their energy, and the music is made by everyone.
+    - "We are a collective for musical research, outreach and creation, born in Tunja in 2021. We play bullerengue, cumbia and sung dances from the Colombian Caribbean, and join them to the poetry and territory of the Cundinamarca and Boyacá highlands."
+    - "Our concerts are a community rueda, an open circle. Anyone can join with an instrument, a voice or their energy, and that is how we care for ancestral memory and bring generations together."
     - We carry the name "Indios" with pride. It is our identity as Indigenous people of Boyacá, and we look after it with dignity in our music and in our territory.
     - Tradition has no age; it lives in those who dare to make it sound.
   foto: ../../../assets/uploads/telesantiago-01.jpg
   foto_alt: Five members of the group, almost all dressed in white, smile with drums, maracas and a concert flute in a television studio.
 sonido:
   titulo: What you will hear
-  intro: Instruments of the Caribbean tradition, played by hand.
+  intro: "Bullerengue, cumbia and sung dances from the Colombian Caribbean, with an instrument created in Tunja: the gauta."
   instrumentos:
+    - nombre: "Gauta"
+      descripcion: "A hybrid created in Tunja: it joins the gaita and the concert flute."
     - nombre: Tambor alegre
       descripcion: "The lead drum: it improvises over the rhythm and leads the rueda."
     - nombre: Llamador
       descripcion: A small drum that keeps the pulse for the whole group.
     - nombre: Gaitas, hembra and macho
       descripcion: "Cane flutes: the hembra carries the melody, the macho accompanies."
+    - nombre: "Tambora"
+      descripcion: "A two-headed drum played with sticks."
+    - nombre: "Violin"
+      descripcion: "It joins the gauta and the gaitas in the ensemble."
     - nombre: Maracas
       descripcion: They shake the rhythm and add shine to every beat.
     - nombre: Voices and chorus
       descripcion: "Call and response singing: the whole rueda answers."
 integrantes:
   titulo: Members
-  texto: María Mandarine leads the group. The other musicians will appear here.
+  texto: "We are seven artists from Tunja on stage. We all sing and play at the same time."
   lista:
-    - nombre: María Mandarine
-      rol: Flute, voice and gaita
+    - nombre: María José Cruz Lancheros
+      rol: "María Mandarine: lead voice, gauta and artistic direction"
       foto: ../../../assets/uploads/maria-guardianas-de-la-cumbre.jpg
       foto_alt: María Mandarine plays a concert flute in front of a microphone, wearing a floral kimono and a shell necklace.
-    - nombre: Integrante A
-      rol: To be confirmed
-    - nombre: Integrante B
-      rol: To be confirmed
-    - nombre: Integrante C
-      rol: To be confirmed
-    - nombre: Integrante D
-      rol: To be confirmed
-    - nombre: Integrante E
-      rol: To be confirmed
+    - nombre: "Ana Sofía Casallas González"
+      rol: "Percussion (tambora)"
+    - nombre: "María Camila Ávila Moreno"
+      rol: "Violin, maracas and backing vocals"
+    - nombre: "Yeison Fabián Pedroza Morales"
+      rol: "Gaita hembra, percussion and backing vocals"
+    - nombre: "Andrés Mauricio Corzo"
+      rol: "Gaita hembra, percussion and backing vocals"
+    - nombre: "Germán Leonardo Sánchez Barrantes"
+      rol: "Gaita macho, percussion and backing vocals"
+    - nombre: "Juan Camilo Guerrero Corredor"
+      rol: "Tambor alegre and backing vocals"
 trayectoria:
   titulo: Track record
-  texto: What we have done so far, newest first. The trophy marks the public calls we won.
+  texto: "What we have done so far, newest first. The trophy marks the public calls and contests we won."
   hitos:
     - fecha: "2026-12"
       titulo: El Remate de los Indios
@@ -89,10 +97,20 @@ trayectoria:
       titulo: Boyacá Despierta
       lugar: TeleSantiago
       convocatoria: false
-    - fecha: "2024-11"
-      titulo: Festival de la canción con mensaje
-      lugar: Samacá, Boyacá
+    - fecha: "2025-2026"
+      titulo: "Noches de Museos I and II"
+      lugar: "Heritage venues in Tunja"
       convocatoria: false
+    - fecha: "2025-2026"
+      titulo: "Festival de Flauta Traversa: Jazz y Tradición Colombiana"
+      convocatoria: false
+    - fecha: "2025"
+      titulo: "CEPAC Grant 2025: Cantadoras Bullerengueras del Altiplano"
+      convocatoria: true
+    - fecha: "2024-11"
+      titulo: "Concurso de la Canción con Mensaje"
+      lugar: "Samacá, Boyacá"
+      convocatoria: true
 aliados:
   titulo: Partners
   texto: Institutions that have accompanied and supported us.
@@ -140,29 +158,55 @@ rueda:
       foto_alt: In a plaza at night, a young man with long hair plays a drum, seated in the rueda next to other people.
 escuchanos:
   titulo: Listen to us
-  texto: Our first single is out.
+  texto: "Our first single, written by us in Tunja, is out."
   cancion: Zinga
   spotify_url: https://open.spotify.com/track/1KJ8zRKiGFJnhFbf0tv3wj
   youtube_url: https://www.youtube.com/watch?v=2BGIu5TGglc
 ficha:
   titulo: Artist profile
   texto: What you need to know to book us.
-  musicos: "6"
+  musicos: "7"
   formatos:
-    - nombre: Stage concert
-      duracion: 60 min
-    - nombre: Participatory bullerengue rueda
-      duracion: 45 min
-    - nombre: Acoustic format
-      duracion: 30 min
+    - nombre: "Festive repertoire, 12 songs"
+      duracion: "50 to 60 min"
+  repertorio:
+    - titulo: "Zinga"
+      ritmo: "Fusion, original song"
+    - titulo: "Aguacero de mayo"
+      ritmo: "Garabato"
+    - titulo: "Candela viva"
+      ritmo: "Chalupa"
+    - titulo: "La verdolaga"
+      ritmo: "Bullerengue sentao"
+    - titulo: "Rosa"
+      ritmo: "Cumbia"
+    - titulo: "Curura"
+      ritmo: "Mapalé"
+    - titulo: "Indios farotos"
+      ritmo: "Danza de farotos"
+    - titulo: "Tres golpes"
+      ritmo: "Bullerengue chalupa"
+    - titulo: "Margarita"
+      ritmo: "Chalupa"
+    - titulo: "Iluminan mi sendero"
+      ritmo: "Cumbia"
+    - titulo: "2 de febrero"
+      ritmo: "Garabato"
+    - titulo: "Rumba de los animales (adaptación de Velosa)"
+      ritmo: "Bullerengue sentao"
   rider:
-    - 4 vocal microphones
-    - 2 microphones for gaitas
-    - 3 microphones for drums
-    - Stage monitors
-    - Stage of at least 4 × 3 meters
-  dossier_texto: Download dossier
-  dossier_url: "#"
+    - "7 vocal microphones"
+    - "Direct lines for violin and gauta"
+    - "Microphones for the hembra and macho gaitas"
+    - "Microphones for tambor alegre, llamador, tambora and maracas"
+    - "At least 3 stage monitors"
+    - "PA system and mixing desk suited to the venue"
+    - "3 armless chairs"
+    - "Sound check of at least 30 minutes"
+    - "Stable power supply"
+    - "Stage, auditorium or open space: we adapt"
+  dossier_texto: See the dossier
+  dossier_url: https://gamma.app/docs/BROUCHURE-MARIA-MANDARINE-Y-LOS-INDIOS-DEL-PARAMO-msyias3ih1xh1z2
 contacto:
   titulo: Contact
   texto: To book the group for festivals, public calls and institutional events, write or call us.

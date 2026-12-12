@@ -180,3 +180,10 @@ Registro de decisiones técnicas. La más reciente va al final.
 - **Contexto:** sin configuración en el repo, `wrangler deploy` la genera en cada deploy e instala la última versión de `@astrojs/cloudflare`. Una versión nueva dejó de aceptar `wrangler.jsonc` y el deploy falló sin cambios nuestros en esa parte.
 - **Decisión:** `wrangler.jsonc` declara solo archivos estáticos (`assets.directory: ./dist`) y la página 404. El `name` debe coincidir con el Worker de Cloudflare.
 - **Verificado:** `wrangler deploy --dry-run` desde un clon limpio compila y lee `dist` sin instalar el adaptador.
+
+## D-027 · Contenido real desde el brochure del grupo (2026-12-11)
+- **Fuente:** el brochure del grupo en Gamma, enlazado como dossier en la ficha. Reemplaza los integrantes, formatos, rider y número de músicos provisionales, y el correo inventado (se quitó hasta tener uno real).
+- **Contradicción del rider:** el texto del brochure pide 7 voces y mínimo 3 monitores; su imagen, 6 y 2. Se usó el texto, que coincide con los 7 artistas, y se completó con el resto de la imagen (sillas, prueba de sonido, PA).
+- **Fechas:** `hitos[].fecha` acepta también `YYYY` y `YYYY-YYYY`, porque el brochure no da el mes de varios hitos. No se inventan meses (amplía D-021).
+- **Repertorio:** `ficha.repertorio` (opcional) muestra un ejemplo de presentación.
+- **Por confirmar con el grupo:** si María José Cruz Lancheros es María Mandarine (se dedujo del rol); si Yeison Pedroza y Andrés Corzo se alternan (comparten una línea en el brochure, que dice 7 artistas pero nombra 8); y la fecha del concurso de Samacá.

@@ -12,47 +12,55 @@ quienes:
   titulo: Quiénes somos
   bio: Cantando bullerengue desde el corazón del altiplano
   parrafos:
-    - Somos jóvenes de Tunja que tocan las músicas del Caribe colombiano. El bullerengue, las gaitas y los tambores suenan aquí, entre el frío del altiplano boyacense.
-    - Nuestros conciertos terminan en rueda. Cualquiera puede entrar con un instrumento, una voz o su energía, y la música se hace entre todos.
+    - "Somos un colectivo de investigación, difusión y creación musical nacido en Tunja en 2021. Tocamos bullerengue, cumbia y bailes cantados del Caribe colombiano, y los unimos a la poética y el territorio del altiplano cundiboyacense."
+    - "Nuestros conciertos son una rueda comunitaria. Cualquiera puede entrar con un instrumento, una voz o su energía, y así cuidamos la memoria ancestral y el encuentro entre generaciones."
     - Llevamos el nombre «Indios» con orgullo. Es nuestra identidad como indígenas de Boyacá, y la cuidamos con dignidad en la música y en el territorio.
     - La tradición no tiene edad; vive en quienes se atreven a hacerla sonar.
   foto: ../../../assets/uploads/telesantiago-01.jpg
   foto_alt: Cinco integrantes del grupo, casi todos vestidos de blanco, posan sonrientes con tambores, maracas y una flauta traversa en un set de televisión.
 sonido:
   titulo: Lo que suena
-  intro: Instrumentos de la tradición caribeña, tocados a mano.
+  intro: "Bullerengue, cumbia y bailes cantados del Caribe colombiano, con un instrumento creado en Tunja: la gauta."
   instrumentos:
+    - nombre: "Gauta"
+      descripcion: "Híbrido creado en Tunja: une la gaita y la flauta traversa."
     - nombre: Tambor alegre
       descripcion: "El tambor líder: improvisa sobre el ritmo y marca la rueda."
     - nombre: Llamador
       descripcion: Un tambor pequeño que sostiene el pulso de todo el grupo.
     - nombre: Gaitas, hembra y macho
       descripcion: "Flautas de caña: la hembra lleva la melodía y el macho acompaña."
+    - nombre: "Tambora"
+      descripcion: "Tambor de dos parches que se toca con baquetas."
+    - nombre: "Violín"
+      descripcion: "Se suma a la gauta y a las gaitas en el ensamble."
     - nombre: Maracas
       descripcion: Sacuden el ritmo y le dan brillo a cada compás.
     - nombre: Voces y coros
       descripcion: "Canto de pregunta y respuesta: la rueda entera contesta."
 integrantes:
   titulo: Integrantes
-  texto: María Mandarine lidera el grupo. Aquí irán los demás músicos.
+  texto: "Somos siete artistas de Tunja en escena. Todos cantamos y tocamos a la vez."
   lista:
-    - nombre: María Mandarine
-      rol: Flauta, voz y gaita
+    - nombre: María José Cruz Lancheros
+      rol: "María Mandarine: voz principal, gauta y dirección artística"
       foto: ../../../assets/uploads/maria-guardianas-de-la-cumbre.jpg
       foto_alt: María Mandarine toca la flauta traversa frente a un micrófono, con un kimono floreado y un collar de conchas.
-    - nombre: Integrante A
-      rol: Por confirmar
-    - nombre: Integrante B
-      rol: Por confirmar
-    - nombre: Integrante C
-      rol: Por confirmar
-    - nombre: Integrante D
-      rol: Por confirmar
-    - nombre: Integrante E
-      rol: Por confirmar
+    - nombre: "Ana Sofía Casallas González"
+      rol: "Percusión (tambora)"
+    - nombre: "María Camila Ávila Moreno"
+      rol: "Violín, maracas y coros"
+    - nombre: "Yeison Fabián Pedroza Morales"
+      rol: "Gaita hembra, percusión y coros"
+    - nombre: "Andrés Mauricio Corzo"
+      rol: "Gaita hembra, percusión y coros"
+    - nombre: "Germán Leonardo Sánchez Barrantes"
+      rol: "Gaita macho, percusión y coros"
+    - nombre: "Juan Camilo Guerrero Corredor"
+      rol: "Tambor alegre y coros"
 trayectoria:
   titulo: Trayectoria
-  texto: Lo que hemos hecho hasta hoy, del más reciente al más antiguo. El trofeo marca las convocatorias que ganamos.
+  texto: "Lo que hemos hecho hasta hoy, del más reciente al más antiguo. El trofeo marca las convocatorias y los concursos que ganamos."
   hitos:
     - fecha: "2026-12"
       titulo: El Remate de los Indios
@@ -89,10 +97,20 @@ trayectoria:
       titulo: Boyacá Despierta
       lugar: TeleSantiago
       convocatoria: false
-    - fecha: "2024-11"
-      titulo: Festival de la canción con mensaje
-      lugar: Samacá, Boyacá
+    - fecha: "2025-2026"
+      titulo: "Noches de Museos I y II"
+      lugar: "Escenarios patrimoniales de Tunja"
       convocatoria: false
+    - fecha: "2025-2026"
+      titulo: "Festival de Flauta Traversa: Jazz y Tradición Colombiana"
+      convocatoria: false
+    - fecha: "2025"
+      titulo: "Beca CEPAC 2025: Cantadoras Bullerengueras del Altiplano"
+      convocatoria: true
+    - fecha: "2024-11"
+      titulo: "Concurso de la Canción con Mensaje"
+      lugar: "Samacá, Boyacá"
+      convocatoria: true
 aliados:
   titulo: Aliados
   texto: Entidades que nos han acompañado y apoyado.
@@ -140,29 +158,55 @@ rueda:
       foto_alt: En una plaza de noche, un joven de pelo largo toca un tambor sentado en la rueda, junto a otras personas.
 escuchanos:
   titulo: Escúchanos
-  texto: Nuestro primer sencillo ya suena.
+  texto: "Nuestro primer sencillo, compuesto por nosotros en Tunja, ya suena."
   cancion: Zinga
   spotify_url: https://open.spotify.com/track/1KJ8zRKiGFJnhFbf0tv3wj
   youtube_url: https://www.youtube.com/watch?v=2BGIu5TGglc
 ficha:
   titulo: Ficha artística
   texto: Lo que necesitas saber para programarnos.
-  musicos: "6"
+  musicos: "7"
   formatos:
-    - nombre: Concierto en tarima
-      duracion: 60 min
-    - nombre: Rueda de bullerengue participativa
-      duracion: 45 min
-    - nombre: Formato acústico
-      duracion: 30 min
+    - nombre: "Repertorio festivo, 12 canciones"
+      duracion: "50 a 60 min"
+  repertorio:
+    - titulo: "Zinga"
+      ritmo: "Fusión, inédita"
+    - titulo: "Aguacero de mayo"
+      ritmo: "Garabato"
+    - titulo: "Candela viva"
+      ritmo: "Chalupa"
+    - titulo: "La verdolaga"
+      ritmo: "Bullerengue sentao"
+    - titulo: "Rosa"
+      ritmo: "Cumbia"
+    - titulo: "Curura"
+      ritmo: "Mapalé"
+    - titulo: "Indios farotos"
+      ritmo: "Danza de farotos"
+    - titulo: "Tres golpes"
+      ritmo: "Bullerengue chalupa"
+    - titulo: "Margarita"
+      ritmo: "Chalupa"
+    - titulo: "Iluminan mi sendero"
+      ritmo: "Cumbia"
+    - titulo: "2 de febrero"
+      ritmo: "Garabato"
+    - titulo: "Rumba de los animales (adaptación de Velosa)"
+      ritmo: "Bullerengue sentao"
   rider:
-    - 4 micrófonos vocales
-    - 2 micrófonos para gaitas
-    - 3 micrófonos para tambores
-    - Monitores de escenario
-    - Tarima de 4 × 3 metros como mínimo
-  dossier_texto: Descargar dossier
-  dossier_url: "#"
+    - "7 micrófonos de voz"
+    - "Líneas directas para violín y gauta"
+    - "Micrófonos para las gaitas hembra y macho"
+    - "Micrófonos para tambor alegre, llamador, tambora y maracas"
+    - "Mínimo 3 monitores en escena"
+    - "Amplificación (PA) y consola acordes al espacio"
+    - "3 sillas sin brazos"
+    - "Prueba de sonido de mínimo 30 minutos"
+    - "Conexión eléctrica estable"
+    - "Tarima, auditorio o espacio abierto: nos adaptamos"
+  dossier_texto: Ver dossier
+  dossier_url: https://gamma.app/docs/BROUCHURE-MARIA-MANDARINE-Y-LOS-INDIOS-DEL-PARAMO-msyias3ih1xh1z2
 contacto:
   titulo: Contacto
   texto: Para programar al grupo en festivales, convocatorias y eventos institucionales, escríbenos o llámanos.

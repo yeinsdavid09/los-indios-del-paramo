@@ -133,8 +133,9 @@ const pages = defineCollection({
         hitos: z
           .array(
             z.strictObject({
-              // Month and year only (YYYY-MM); the site formats it per locale and sorts by it.
-              fecha: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
+              // YYYY-MM, or YYYY when the month is unknown, or YYYY-YYYY for repeated
+              // editions. The site formats it per locale and sorts by it.
+              fecha: z.string().regex(/^\d{4}(-(0[1-9]|1[0-2])|-\d{4})?$/),
               titulo: z.string().min(1).max(100),
               lugar: z.string().max(100).optional(),
               aliado: z.string().max(100).optional(),
@@ -187,9 +188,18 @@ const pages = defineCollection({
             }),
           )
           .min(1),
+        // Sample set list; optional.
+        repertorio: z
+          .array(
+            z.strictObject({
+              titulo: z.string().min(1).max(80),
+              ritmo: z.string().min(1).max(40),
+            }),
+          )
+          .optional(),
         rider: z.array(z.string().min(1).max(120)).min(1),
         dossier_texto: z.string().min(1).max(30),
-        // A file in /public (/dossier.pdf), a full URL, or # while there is no file yet.
+        // A file in /public (/dossier.pdf), a full URL, or # while there is none yet.
         dossier_url: z.string().regex(/^(#|\/|https?:\/\/)/),
       }),
       contacto: z.strictObject({

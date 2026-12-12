@@ -26,7 +26,7 @@ This is the group's cover letter, not a sales funnel. The site states that the g
 ## Operating Context
 
 - **Name (decided 2026-12-10, see D-015):** the brand is **Los Indios del Páramo**, which matches the Instagram handle and is short for the web. The full stage billing, **María Mandarine y Los Indios del Páramo**, appears in the hero, the history and the credits, because organizers invite the group under that name.
-- **María Mandarine** (@maria.mandarine) leads the group as flutist, singer and *gaitera*. The other members' names and roles are unknown.
+- **María Mandarine** (@maria.mandarine) leads the group as flutist, singer and *gaitera*. The brochure lists the members and their roles (D-027); they live in the CMS.
 - **Based in** Tunja, Boyacá.
 - **Instagram:** @losindiosdelparamo (184 followers) and @maria.mandarine (423 followers), which holds most of the photos and track record.
 - **Bookings phone (from the event posts):** 316 374 1060. Confirm that it is the official contact.
@@ -51,7 +51,7 @@ This is the group's cover letter, not a sales funnel. The site states that the g
 
 - Static Astro site with a client-editable CMS. There is no backend, no ticketing and no payments.
 - All visitor-facing text is in Spanish (English is a secondary locale, per D-008).
-- Public-sector decision-makers need hard facts close at hand: members, formats, duration, technical rider and a downloadable dossier. None of these exist yet. See Absent.
+- Public-sector decision-makers need hard facts close at hand: members, formats, duration, technical rider and a downloadable dossier. The group's brochure now provides them (D-027).
 
 ## Brand Commitments
 
@@ -70,7 +70,7 @@ This is the group's cover letter, not a sales funnel. The site states that the g
 
 ## Absent (do not invent)
 
-Member names and roles, an official logo, partner logo originals, the Brasil trip details, the Ministry of Culture link, a press kit or dossier, a technical rider, show formats and their duration, and press quotes. Use clearly marked placeholders until the client provides them.
+An official logo, a real contact email, partner logo originals, the Brasil trip details, the Ministry of Culture link, and press quotes. Use clearly marked placeholders until the client provides them.
 
 ## Product Principles
 
@@ -87,14 +87,11 @@ WCAG 2.1 AA. Respect `prefers-reduced-motion` in every animation. Lighthouse mob
 
 Everything below was invented or left as a placeholder so the page reads as finished. Correct it with the group's real information, and confirm that they want each section (most of them come from a call jury's checklist, not from the group).
 
-**Invented (the only invented values allowed):**
-- **Ficha artística:** the three formats and their durations (Concierto en tarima, 60 min; Rueda de bullerengue participativa, 45 min; Formato acústico, 30 min), the number of musicians ("6") and the rider (4 vocal microphones, 2 for gaitas, 3 for drums, stage monitors, stage of 4 × 3 m).
-- **Dossier:** the "Descargar dossier" button points to `#`. Put the PDF in `public/` and set `dossier_url` in the panel.
+**Invented:**
 - **Logo:** text wordmark with a frailejón, `src/assets/brand/logo.svg` and `public/favicon.svg` (D-018). The group has no logo.
-- **Email:** `contacto@losindiosdelparamo.com` (no real address is known).
 
 **Placeholders and open points:**
-- **Integrantes:** "Integrante A" to "Integrante E", role "Por confirmar", no photo. The final number of musicians is unknown (the user guessed 5 or 6 in total), so the "6" in the ficha should match.
+- **Integrantes:** names and roles come from the brochure. Only María has a photo. Confirm that María José Cruz Lancheros is María Mandarine, and how Yeison Pedroza and Andrés Corzo share a position (7 artists, 8 names).
 - **Trayectoria:** dates shown only as "2026" are unknown (Territorios Culturales, Somos Tunja, Brasil). The Brasil invitation is listed without an event or place. The "El Remate de los Indios" row (11 Dec 2026) is a future date.
 - **Aliados:** names come from the flyers; none has a logo file. The Ministry of Culture is not listed (unconfirmed).
 - **Phone:** 316 374 1060 is used for both WhatsApp and the booking phone. Confirm that it is the official contact.

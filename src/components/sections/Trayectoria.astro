@@ -16,14 +16,17 @@ interface Props {
 const { locale, trayectoria } = Astro.props;
 const ui = useTranslations(locale);
 
-// fecha is YYYY-MM; format in UTC so the month never shifts with the build timezone.
+// fecha is YYYY-MM, YYYY or YYYY-YYYY. Months are formatted in UTC so they never shift with
+// the build timezone; years show as typed and sort after that year's dated entries.
 const monthYear = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const formatFecha = (fecha: string) => {
+  if (!/^\d{4}-\d{2}$/.test(fecha)) return fecha.replace('-', '–');
   const [year, month] = fecha.split('-').map(Number);
   const text = monthYear.format(new Date(Date.UTC(year, month - 1, 1)));
   return text.charAt(0).toUpperCase() + text.slice(1);
 };
-const hitos = [...trayectoria.hitos].sort((a, b) => b.fecha.localeCompare(a.fecha));
+const sortKey = (fecha: string) => (/^\d{4}-\d{4}$/.test(fecha) ? fecha.slice(5) : fecha);
+const hitos = [...trayectoria.hitos].sort((a, b) => sortKey(b.fecha).localeCompare(sortKey(a.fecha)));
 ---
 
 <section id="trayectoria" class="relative isolate overflow-hidden scroll-mt-24 px-6 pb-20 md:pb-32" aria-labelledby="trayectoria-title">
@@ -39,7 +42,7 @@ const hitos = [...trayectoria.hitos].sort((a, b) => b.fecha.localeCompare(a.fech
         hitos.map((hito) => (
           <li data-reveal class="grid grid-cols-[1.25rem_1fr] gap-x-4 border-t border-border py-6 md:grid-cols-[11rem_1.25rem_1fr] md:gap-x-6">
             <p class="type-small col-span-2 font-heading font-semibold whitespace-nowrap text-muted-foreground md:col-span-1">
-              <time datetime={hito.fecha}>{formatFecha(hito.fecha)}</time>
+              <time datetime={sortKey(hito.fecha)}>{formatFecha(hito.fecha)}</time>
             </p>
             <span class="mt-0.5 flex" aria-hidden={hito.convocatoria ? undefined : 'true'}>
               {hito.convocatoria && (

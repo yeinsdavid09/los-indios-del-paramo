@@ -194,7 +194,7 @@ collections:
                 i18n: true
                 min: 1
                 fields:
-                  - { name: fecha, label: Mes y año, widget: string, i18n: duplicate, pattern: ['^\d{4}-(0[1-9]|1[0-2])$', "Escribe año y mes así: 2026-10"], hint: "Año y mes, por ejemplo 2026-10. En el sitio se ve como «Octubre de 2026»." }
+                  - { name: fecha, label: Fecha, widget: string, i18n: duplicate, pattern: ['^\d{4}(-(0[1-9]|1[0-2])|-\d{4})?$', "Escribe 2026-10, 2025 o 2025-2026"], hint: "Año y mes: 2026-10 se ve como «Octubre de 2026». Si no sabes el mes, solo el año: 2025. Para varias ediciones: 2025-2026." }
                   - { name: titulo, label: Nombre del evento, widget: string, i18n: true, maxlength: 100, hint: "Solo el nombre, tal cual. Ejemplo: Festival Internacional de la Cultura (FICC)" }
                   - { name: lugar, label: Lugar, widget: string, i18n: true, required: false, maxlength: 100 }
                   - { name: aliado, label: Entidad o aliado, widget: string, i18n: true, required: false, maxlength: 100 }
@@ -258,9 +258,17 @@ collections:
                 fields:
                   - { name: nombre, label: Formato, widget: string, i18n: true, maxlength: 80, hint: "Ejemplo: Concierto en tarima" }
                   - { name: duracion, label: Duración, widget: string, i18n: true, maxlength: 30, hint: "Ejemplo: 60 min" }
+              - name: repertorio
+                label: Repertorio de ejemplo
+                widget: list
+                i18n: true
+                required: false
+                fields:
+                  - { name: titulo, label: Canción, widget: string, i18n: duplicate, maxlength: 80 }
+                  - { name: ritmo, label: Ritmo, widget: string, i18n: true, maxlength: 40, hint: "Ejemplo: Bullerengue sentao" }
               - { name: rider, label: Rider técnico, widget: list, i18n: true, min: 1, field: { name: requisito, label: Requisito, widget: string, i18n: true, maxlength: 120 }, hint: "Un requisito por línea. Ejemplo: 4 micrófonos vocales" }
               - { name: dossier_texto, label: Texto del botón del dossier, widget: string, i18n: true, maxlength: 30 }
-              - { name: dossier_url, label: Enlace del dossier, widget: string, i18n: duplicate, hint: "Enlace al PDF. Déjalo en # mientras no exista.", pattern: ['^(#|/|https?://)', "Empieza con #, / o https://"] }
+              - { name: dossier_url, label: Enlace del dossier, widget: string, i18n: duplicate, hint: "Enlace al PDF o a la página del dossier. Déjalo en # mientras no exista.", pattern: ['^(#|/|https?://)', "Empieza con #, / o https://"] }
           - name: contacto
             label: Contacto
             widget: object
