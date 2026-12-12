@@ -175,3 +175,8 @@ Registro de decisiones técnicas. La más reciente va al final.
   - JSON-LD: `MusicRecording` (el sencillo) y `Person` por cada integrante confirmado. Los marcadores "Integrante A" a "Integrante E" se excluyen. La trayectoria no se publica como `Event` porque algunos meses son provisionales (D-021). No hay planes ni preguntas frecuentes, así que no hay `OfferCatalog` ni `FAQPage`.
   - `llms.txt` suma la historia, el sencillo y los formatos.
 - **Reemplaza** la regla de DESIGN.md que prohibía las apariciones por sección.
+
+## D-026 · `wrangler.jsonc` propio: sitio estático, sin adaptador (2026-12-11)
+- **Contexto:** sin configuración en el repo, `wrangler deploy` la genera en cada deploy e instala la última versión de `@astrojs/cloudflare`. Una versión nueva dejó de aceptar `wrangler.jsonc` y el deploy falló sin cambios nuestros en esa parte.
+- **Decisión:** `wrangler.jsonc` declara solo archivos estáticos (`assets.directory: ./dist`) y la página 404. El `name` debe coincidir con el Worker de Cloudflare.
+- **Verificado:** `wrangler deploy --dry-run` desde un clon limpio compila y lee `dist` sin instalar el adaptador.
